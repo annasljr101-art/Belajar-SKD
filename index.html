@@ -31,6 +31,10 @@
       line-height: 1.6;
     }
 
+    body.modal-open {
+      overflow: hidden;
+    }
+
     .container {
       max-width: 1120px;
       margin: 0 auto;
@@ -72,7 +76,11 @@
       cursor: pointer;
     }
 
-    button:hover { border-color: var(--accent); }
+    button:hover:not(:disabled) { border-color: var(--accent); }
+    button:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
     button.primary {
       background: var(--accent);
       color: var(--accent-text);
@@ -268,12 +276,12 @@
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(2, 6, 23, 0.78);
+      background: rgba(2, 6, 23, 0.84);
       display: flex;
       align-items: center;
       justify-content: center;
       padding: 1rem;
-      z-index: 50;
+      z-index: 9999;
     }
 
     .modal-card {
@@ -458,7 +466,7 @@
       <p id="confirmFinishBody" style="margin:0 0 1rem;"></p>
       <div class="controls-inline" style="justify-content:flex-end;">
         <button id="cancelFinishBtn">Batal, Lanjut</button>
-        <button id="confirmFinishBtn" class="primary">Ya, Selesaikan</button>
+        <button id="confirmFinishBtn" class="primary" disabled>Tunggu 2d...</button>
       </div>
     </div>
   </div>
@@ -881,7 +889,7 @@ Di Jakarta, Pemprov DKI mengucurkan lebih dari Rp135 triliun untuk membangun tan
       }
     ];
 
-    const STORAGE_HISTORY_KEY = "belajar_skd_history_v3";
+    const STORAGE_HISTORY_KEY = "belajar_skd_history_v4";
     const letters = ["A", "B", "C", "D", "E"];
 
     let state = {
@@ -895,6 +903,7 @@ Di Jakarta, Pemprov DKI mengucurkan lebih dari Rp135 triliun untuk membangun tan
       secondsLeft: 6000,
       sessionStartedAt: 0,
       timerId: null,
+      cooldownId: null,
       fontSize: 16
     };
 
@@ -938,7 +947,6 @@ Di Jakarta, Pemprov DKI mengucurkan lebih dari Rp135 triliun untuk membangun tan
       for (let i = 0; i < count; i++) {
         const kind = i % 3;
         if (kind === 0) {
-          // Berhitung persentase + perkalian
           const pct = [10, 15, 20, 25, 30, 40][randInt(0, 5)];
           const base = randInt(4, 18) * 20;
           const mult = randInt(2, 6);
@@ -957,7 +965,6 @@ Di Jakarta, Pemprov DKI mengucurkan lebih dari Rp135 triliun untuk membangun tan
             explanation: `${pct}% × ${base} = ${(pct / 100) * base}, lalu ${mult} × ${extra} = ${mult * extra}. Jumlahnya = ${ans}.`
           });
         } else if (kind === 1) {
-          // Deret bertingkat sederhana
           const start = randInt(2, 15);
           const d0 = randInt(2, 6);
           const inc = randInt(1, 4);
@@ -981,7 +988,6 @@ Di Jakarta, Pemprov DKI mengucurkan lebih dari Rp135 triliun untuk membangun tan
             explanation: `Selisih awal +${d0} dan bertambah +${inc} tiap langkah, sehingga selisih berikutnya +${d}: ${seq[seq.length - 1]} + ${d} = ${ans}.`
           });
         } else {
-          // Perbandingan kuantitatif
           const px = [10, 20, 25, 40, 50][randInt(0, 4)];
           const bx = randInt(2, 10) * 40;
           const x = (px / 100) * bx;
@@ -1067,10 +1073,8 @@ Di Jakarta, Pemprov DKI mengucurkan lebih dari Rp135 triliun untuk membangun tan
       const genCount = Number($("genTiuCount").value);
 
       let pool = getUniqueBank();
-      if (category === "ALL" || category === "TIU") {
-        if (genCount > 0) {
-          pool = [...pool, ...generateDynamicTiuQuestions(genCount)];
-        }
+      if ((category === "ALL" || category === "TIU") && genCount > 0) {
+        pool = [...pool, ...generateDynamicTiuQuestions(genCount)];
       }
       if (category !== "ALL") {
         pool = pool.filter((q) => q.category === category);
@@ -1103,6 +1107,8 @@ Di Jakarta, Pemprov DKI mengucurkan lebih dari Rp135 triliun untuk membangun tan
       };
 
       stopTimer();
+      closeFinishGuard();
+
       if (mode === "exam") {
         $("timerDisplay").classList.remove("hidden");
         $("timerDisplay").textContent = formatTime(state.secondsLeft);
@@ -1131,6 +1137,13 @@ Di Jakarta, Pemprov DKI mengucurkan lebih dari Rp135 triliun untuk membangun tan
       if (state.timerId) {
         clearInterval(state.timerId);
         state.timerId = null;
+      }
+    }
+
+    function clearCooldown() {
+      if (state.cooldownId) {
+        clearInterval(state.cooldownId);
+        state.cooldownId = null;
       }
     }
 
@@ -1234,36 +1247,54 @@ Di Jakarta, Pemprov DKI mengucurkan lebih dari Rp135 triliun untuk membangun tan
     }
 
     function openFinishGuard() {
-      if (state.mode !== "exam") {
-        finishSession();
-        return;
-      }
-
-      const elapsedSec = Math.floor((Date.now() - state.sessionStartedAt) / 1000);
+      clearCooldown();
       const total = state.sessionQuestions.length;
       const answered = state.sessionQuestions.filter((q) => Boolean(state.answers[q.id])).length;
       const unanswered = total - answered;
+      const elapsedSec = Math.floor((Date.now() - state.sessionStartedAt) / 1000);
+      const labelMode = state.mode === "exam" ? "ujian" : "latihan";
 
       if (elapsedSec < 5) {
         $("confirmFinishBody").textContent =
-          `Ujian baru berjalan ${elapsedSec} detik (${unanswered} soal belum dijawab). Yakin ingin mengakhiri sekarang?`;
+          `Sesi ${labelMode} baru berjalan ${elapsedSec} detik (${unanswered} soal belum dijawab). Yakin ingin mengakhiri sekarang?`;
       } else {
         $("confirmFinishBody").textContent =
           unanswered > 0
-            ? `Masih ada ${unanswered} dari ${total} soal yang belum dijawab. Yakin ingin mengakhiri ujian dan menghitung nilai?`
-            : `Semua ${total} soal sudah terjawab. Yakin ingin mengakhiri ujian sekarang?`;
+            ? `Masih ada ${unanswered} dari ${total} soal yang belum dijawab. Yakin ingin mengakhiri ${labelMode} dan menghitung nilai?`
+            : `Semua ${total} soal sudah terjawab. Yakin ingin mengakhiri ${labelMode} sekarang?`;
       }
 
+      const unlockAt = Date.now() + 1500;
+      const confirmBtn = $("confirmFinishBtn");
+      confirmBtn.disabled = true;
+      confirmBtn.textContent = "Tunggu 2d...";
+
       $("confirmFinishModal").classList.remove("hidden");
+      document.body.classList.add("modal-open");
       $("cancelFinishBtn").focus();
+
+      state.cooldownId = setInterval(() => {
+        const sisa = Math.ceil((unlockAt - Date.now()) / 1000);
+        if (sisa <= 0) {
+          clearCooldown();
+          confirmBtn.disabled = false;
+          confirmBtn.textContent = "Ya, Selesaikan";
+        } else {
+          confirmBtn.textContent = `Tunggu ${sisa}d...`;
+        }
+      }, 200);
     }
 
     function closeFinishGuard() {
+      clearCooldown();
       $("confirmFinishModal").classList.add("hidden");
+      document.body.classList.remove("modal-open");
     }
 
     function finishSession() {
       stopTimer();
+      closeFinishGuard();
+
       let twk = 0, tiu = 0, tkp = 0;
       let correctCount = 0, wrongCount = 0, emptyCount = 0;
       const reviewItems = [];
@@ -1395,10 +1426,10 @@ Di Jakarta, Pemprov DKI mengucurkan lebih dari Rp135 triliun untuk membangun tan
     };
     $("finishBtn").onclick = openFinishGuard;
     $("cancelFinishBtn").onclick = closeFinishGuard;
-    $("confirmFinishBtn").onclick = () => {
-      closeFinishGuard();
-      finishSession();
-    };
+    $("confirmFinishBtn").onclick = finishSession;
+    $("confirmFinishModal").addEventListener("click", (e) => {
+      if (e.target === $("confirmFinishModal")) closeFinishGuard();
+    });
     $("reviewToggleBtn").onclick = () => {
       $("reviewContainer").classList.toggle("hidden");
     };
