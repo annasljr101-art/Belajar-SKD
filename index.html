@@ -134,6 +134,11 @@
       border-color: var(--warn);
     }
 
+    .badge.gen {
+      color: #86efac;
+      border-color: #22c55e;
+    }
+
     .timer {
       font-variant-numeric: tabular-nums;
       font-weight: 700;
@@ -141,6 +146,36 @@
       border-radius: 8px;
       background: var(--surface-2);
       border: 1px solid var(--border);
+    }
+
+    .passage-drawer {
+      margin: 0.75rem 0;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      overflow: hidden;
+    }
+
+    .passage-drawer summary {
+      cursor: pointer;
+      padding: 0.65rem 0.85rem;
+      font-weight: 600;
+      color: var(--accent);
+      user-select: none;
+    }
+
+    .passage-drawer summary:hover {
+      background: rgba(56, 189, 248, 0.08);
+    }
+
+    .passage-content {
+      padding: 0.75rem 0.9rem;
+      border-top: 1px solid var(--border);
+      font-size: 0.95em;
+      line-height: 1.65;
+      max-height: 320px;
+      overflow-y: auto;
+      white-space: pre-line;
     }
 
     .options {
@@ -230,6 +265,31 @@
       overflow-x: auto;
     }
 
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 6, 23, 0.78);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+      z-index: 50;
+    }
+
+    .modal-card {
+      width: 100%;
+      max-width: 420px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.15rem;
+    }
+
+    .modal-card h3 {
+      margin: 0 0 0.5rem;
+      font-size: 1.05rem;
+    }
+
     .muted { color: var(--muted); font-size: 0.9rem; }
     .status-pass { color: var(--ok); font-weight: 700; }
     .status-fail { color: var(--bad); font-weight: 700; }
@@ -257,8 +317,9 @@
     <!-- Beranda -->
     <section id="homeView" class="card">
       <p class="muted">
-        Bank soal terpadu mengacu pada kisi-kisi KepmenPANRB Nomor 674 Tahun 2026 (TWK, TIU, TKP)
-        serta tambalan bacaan yang terbaca utuh. Setiap sesi menggunakan <strong>pengacakan murni</strong>.
+        Bank soal terpadu mengacu pada kisi-kisi KepmenPANRB Nomor 674 Tahun 2026 (TWK, TIU, TKP),
+        tambalan bacaan yang terbaca utuh (dengan laci bacaan buka-tutup), dan <strong>generator otomatis TIU Numerik</strong>.
+        Setiap sesi menggunakan <strong>pengacakan murni</strong>.
       </p>
 
       <div class="grid-setup">
@@ -290,10 +351,20 @@
         </div>
 
         <div>
-          <label for="durationSelect">Durasi Timer</label>
+          <label for="durationSelect">Durasi Timer (Mode Ujian)</label>
           <select id="durationSelect">
             <option value="100">100 menit (Standar)</option>
             <option value="130">130 menit (Akomodasi Netra)</option>
+          </select>
+        </div>
+
+        <div>
+          <label for="genTiuCount">Tambahan Soal TIU Numerik Acak</label>
+          <select id="genTiuCount">
+            <option value="0">0 (Bank soal statis saja)</option>
+            <option value="5" selected>+5 soal otomatis</option>
+            <option value="10">+10 soal otomatis</option>
+            <option value="15">+15 soal otomatis</option>
           </select>
         </div>
       </div>
@@ -327,10 +398,16 @@
             <div>
               <span id="qCategory" class="badge">TWK</span>
               <span id="qTopic" class="badge">Topik</span>
+              <span id="qGen" class="badge gen hidden">Otomatis</span>
               <span id="qReview" class="badge warn hidden">Perlu cek redaksi</span>
             </div>
             <span id="qCounter" class="muted">Soal 1 / 1</span>
           </div>
+
+          <details id="qPassageDrawer" class="passage-drawer hidden">
+            <summary>Lihat Teks Bacaan</summary>
+            <div id="qPassageContent" class="passage-content"></div>
+          </details>
 
           <div id="qText" style="margin-bottom:0.75rem;"></div>
           <div id="qSvg" class="svg-box hidden"></div>
@@ -374,9 +451,29 @@
     </section>
   </div>
 
+  <!-- Modal Pengaman Selesai Ujian -->
+  <div id="confirmFinishModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="confirmFinishTitle">
+    <div class="modal-card">
+      <h3 id="confirmFinishTitle">Konfirmasi Selesai Ujian</h3>
+      <p id="confirmFinishBody" style="margin:0 0 1rem;"></p>
+      <div class="controls-inline" style="justify-content:flex-end;">
+        <button id="cancelFinishBtn">Batal, Lanjut</button>
+        <button id="confirmFinishBtn" class="primary">Ya, Selesaikan</button>
+      </div>
+    </div>
+  </div>
+
   <script>
+    const PASSAGE_IKLIM = `Tak ada orang tahu kapan kiamat terjadi, namun sedikitnya 2050 diprediksi bakal menjadi tahun bencana. Bila tidak ada langkah konkret dilakukan berbagai negara, suhu Bumi bisa meningkat 2 derajat celcius dibandingkan masa sebelum revolusi industri di Abad 18. Sebuah studi dari lembaga Climate Central menyatakan 300 juta orang di seluruh dunia bakal terdampak banjir akibat naiknya permukaan laut dalam kurun tiga dekade mendatang, termasuk sekitar 23 juta orang Indonesia di kawasan pesisir.
+
+Tiongkok Daratan, Bangladesh, India, Vietnam, Indonesia, dan Thailand adalah enam negara dengan penduduk daratan terbanyak yang bakal terkena dampak naiknya level permukaan laut. Penduduk di enam negara tersebut setara dengan 75 persen dari total 300 juta penduduk yang rentan.
+
+Peneliti LIPI Tri Nuke Pujiastuti memproyeksikan permukaan air laut naik 25–50 cm pada 2050. Sebelumnya, studi berbasis SRTM NASA menyebut 79 juta orang terdampak, lalu dikoreksi oleh Climate Central menggunakan Coastal DEM hingga proyeksi kenaikan air laut bisa mencapai 0,6–2,1 meter dalam beberapa dekade mendatang.
+
+Di Jakarta, Pemprov DKI mengucurkan lebih dari Rp135 triliun untuk membangun tanggul laut raksasa di pesisir utara sebagai solusi jangka pendek. Permukaan tanah Jakarta terus amblas akibat kebiasaan warga menggali air tanah sehingga simpanan akuifer bawah tanah tergerus dan lapisan tanah yang aslinya rawa-rawa menjadi keropos. Pada 2014 pemerintah juga menggodok proyek NCICD (giant sea wall) dan kemudian memutuskan pemindahan ibu kota ke Kalimantan Timur. Namun, solusi paling menyeluruh untuk menekan dampak permanen kenaikan permukaan laut adalah mengurangi emisi karbon global (seperti target Paris Agreement).`;
+
     const BASE_QUESTIONS = [
-      // TWK (Sampel inti + Tambalan bersih dari dokumen & foto hlm. 33–36)
+      // TWK
       {
         id: "TO1-TWK-01",
         category: "TWK",
@@ -504,6 +601,7 @@
         category: "TWK",
         topic: "Bahasa Indonesia",
         needsReview: true,
+        passage: PASSAGE_IKLIM,
         question: "Berdasarkan teks mengenai proyeksi kenaikan permukaan laut dan bencana iklim, kebanyakan bencana terjadi disebabkan karena...",
         options: {
           A: "Revolusi industri",
@@ -520,6 +618,7 @@
         category: "TWK",
         topic: "Bahasa Indonesia",
         needsReview: true,
+        passage: PASSAGE_IKLIM,
         question: "Berdasarkan kutipan laporan pada teks (Tiongkok Daratan, Bangladesh, India, Vietnam, Indonesia, dan Thailand), jumlah negara di Asia yang disebut paling terdampak kenaikan permukaan laut adalah...",
         options: { A: "4", B: "5", C: "6", D: "7", E: "8" },
         answer: "C",
@@ -530,6 +629,7 @@
         category: "TWK",
         topic: "Bahasa Indonesia",
         needsReview: false,
+        passage: PASSAGE_IKLIM,
         question: "Solusi jangka pendek yang diambil Pemerintah Provinsi DKI Jakarta untuk menanggulangi meningginya permukaan air laut di bagian utara Jakarta adalah dengan...",
         options: {
           A: "Memberikan dana sosial 135 M",
@@ -546,6 +646,7 @@
         category: "TWK",
         topic: "Bahasa Indonesia",
         needsReview: false,
+        passage: PASSAGE_IKLIM,
         question: "Sebab utama dari mudah amblasnya tanah di Jakarta adalah...",
         options: {
           A: "Semakin tingginya permukaan air laut",
@@ -562,6 +663,7 @@
         category: "TWK",
         topic: "Bahasa Indonesia",
         needsReview: false,
+        passage: PASSAGE_IKLIM,
         question: "Solusi menyeluruh yang diberikan teks untuk mengatasi bencana global akibat kenaikan muka laut yaitu dengan...",
         options: {
           A: "Menambah emisi karbon",
@@ -574,7 +676,7 @@
         explanation: "Teks menekankan pengurangan emisi karbon global untuk menekan dampak permanen."
       },
 
-      // TIU (Verbal, Numerik, Figural)
+      // TIU
       {
         id: "BASE-TIU-01",
         category: "TIU",
@@ -605,7 +707,7 @@
           E: "Waktu tunggu akan terus turun hingga nol menit"
         },
         answer: "B",
-        explanation: "Penalaran induktif yang hati-hati hanya menyimpulkan korelasi/kecenderungan sesuai ruang lingkup data, tanpa overgeneralisasi."
+        explanation: "Penalaran induktif yang hati-hati hanya menyimpulkan korelasi sesuai ruang lingkup data, tanpa overgeneralisasi."
       },
       {
         id: "BASE-TIU-03",
@@ -680,7 +782,7 @@
         explanation: "Atas → Kanan → Bawah → Kiri (rotasi 90° searah jarum jam setiap langkah)."
       },
 
-      // TKP (bobot opsi 1–5)
+      // TKP
       {
         id: "BASE-TKP-01",
         category: "TKP",
@@ -779,22 +881,28 @@
       }
     ];
 
-    const STORAGE_HISTORY_KEY = "belajar_skd_history_v2";
+    const STORAGE_HISTORY_KEY = "belajar_skd_history_v3";
     const letters = ["A", "B", "C", "D", "E"];
 
     let state = {
       sessionQuestions: [],
-      answers: {}, // id -> "A".."E"
-      checkedPractice: {}, // id -> boolean
+      answers: {},
+      checkedPractice: {},
       currentIndex: 0,
       mode: "exam",
+      category: "ALL",
       track: "umum",
       secondsLeft: 6000,
+      sessionStartedAt: 0,
       timerId: null,
       fontSize: 16
     };
 
     const $ = (id) => document.getElementById(id);
+
+    function randInt(min, max) {
+      return Math.floor(Math.random() * (max - min + 1)) + min;
+    }
 
     function shufflePure(arr) {
       const copy = [...arr];
@@ -803,6 +911,107 @@
         [copy[i], copy[j]] = [copy[j], copy[i]];
       }
       return copy;
+    }
+
+    function makeNumericOptions(correctVal, stepPool = [2, 3, 4, 5, 6, 8, 10]) {
+      const set = new Set([correctVal]);
+      let guard = 0;
+      while (set.size < 5 && guard < 100) {
+        guard++;
+        const delta = stepPool[randInt(0, stepPool.length - 1)] * (Math.random() < 0.5 ? -1 : 1);
+        const candidate = correctVal + delta;
+        if (candidate > 0) set.add(candidate);
+      }
+      const vals = shufflePure(Array.from(set));
+      const options = {};
+      let answer = "A";
+      vals.forEach((v, i) => {
+        const key = letters[i];
+        options[key] = String(v);
+        if (v === correctVal) answer = key;
+      });
+      return { options, answer };
+    }
+
+    function generateDynamicTiuQuestions(count) {
+      const out = [];
+      for (let i = 0; i < count; i++) {
+        const kind = i % 3;
+        if (kind === 0) {
+          // Berhitung persentase + perkalian
+          const pct = [10, 15, 20, 25, 30, 40][randInt(0, 5)];
+          const base = randInt(4, 18) * 20;
+          const mult = randInt(2, 6);
+          const extra = randInt(10, 40);
+          const ans = (pct / 100) * base + mult * extra;
+          const { options, answer } = makeNumericOptions(ans, [5, 10, 12, 15, 20]);
+          out.push({
+            id: `GEN-TIU-HIT-${i}-${Date.now()}`,
+            category: "TIU",
+            topic: "Numerik — Berhitung",
+            isGenerated: true,
+            needsReview: false,
+            question: `Hasil dari (${pct}% × ${base}) + (${mult} × ${extra}) adalah...`,
+            options,
+            answer,
+            explanation: `${pct}% × ${base} = ${(pct / 100) * base}, lalu ${mult} × ${extra} = ${mult * extra}. Jumlahnya = ${ans}.`
+          });
+        } else if (kind === 1) {
+          // Deret bertingkat sederhana
+          const start = randInt(2, 15);
+          const d0 = randInt(2, 6);
+          const inc = randInt(1, 4);
+          const seq = [start];
+          let d = d0;
+          for (let k = 0; k < 4; k++) {
+            seq.push(seq[seq.length - 1] + d);
+            d += inc;
+          }
+          const ans = seq[seq.length - 1] + d;
+          const { options, answer } = makeNumericOptions(ans, [1, 2, 3, 4, 5, 6]);
+          out.push({
+            id: `GEN-TIU-DER-${i}-${Date.now()}`,
+            category: "TIU",
+            topic: "Numerik — Deret Angka",
+            isGenerated: true,
+            needsReview: false,
+            question: `Tentukan bilangan berikutnya dari deret: ${seq.join(", ")}, ...`,
+            options,
+            answer,
+            explanation: `Selisih awal +${d0} dan bertambah +${inc} tiap langkah, sehingga selisih berikutnya +${d}: ${seq[seq.length - 1]} + ${d} = ${ans}.`
+          });
+        } else {
+          // Perbandingan kuantitatif
+          const px = [10, 20, 25, 40, 50][randInt(0, 4)];
+          const bx = randInt(2, 10) * 40;
+          const x = (px / 100) * bx;
+          const yOffset = [-20, -10, 0, 10, 20][randInt(0, 4)];
+          const y = Math.max(10, x + yOffset);
+          const by = y * 2;
+          let answer = "C";
+          let expl = `x = ${x} dan y = ${y}, sehingga x = y.`;
+          if (x > y) { answer = "A"; expl = `x = ${x} dan y = ${y}, sehingga x > y.`; }
+          if (x < y) { answer = "B"; expl = `x = ${x} dan y = ${y}, sehingga x < y.`; }
+          out.push({
+            id: `GEN-TIU-PER-${i}-${Date.now()}`,
+            category: "TIU",
+            topic: "Numerik — Perbandingan Kuantitatif",
+            isGenerated: true,
+            needsReview: false,
+            question: `Jika x = ${px}% dari ${bx} dan y = 1/2 dari ${by}, maka hubungan yang benar adalah...`,
+            options: {
+              A: "x > y",
+              B: "x < y",
+              C: "x = y",
+              D: "x = 2y",
+              E: "Tidak dapat ditentukan"
+            },
+            answer,
+            explanation: expl
+          });
+        }
+      }
+      return out;
     }
 
     function getUniqueBank() {
@@ -824,7 +1033,7 @@
       const twk = bank.filter((q) => q.category === "TWK").length;
       const tiu = bank.filter((q) => q.category === "TIU").length;
       const tkp = bank.filter((q) => q.category === "TKP").length;
-      $("bankInfo").textContent = `Total tersedia: ${bank.length} soal (${twk} TWK, ${tiu} TIU, ${tkp} TKP)`;
+      $("bankInfo").textContent = `Bank statis: ${bank.length} soal (${twk} TWK, ${tiu} TIU, ${tkp} TKP)`;
     }
 
     function renderHistory() {
@@ -835,12 +1044,18 @@
         el.textContent = "Belum ada riwayat.";
         return;
       }
-      el.innerHTML = list.slice(0, 6).map((item) => `
-        <div style="padding:0.35rem 0;border-bottom:1px solid var(--border);">
+      el.innerHTML = list.slice(0, 6).map((item) => {
+        if (item.category === "ALL") {
+          return `<div style="padding:0.35rem 0;border-bottom:1px solid var(--border);">
+            <strong>${item.date}</strong> · ${item.mode === "exam" ? "Ujian" : "Latihan"} (ALL) ·
+            Total: <strong>${item.total}</strong> (TWK ${item.twk}, TIU ${item.tiu}, TKP ${item.tkp})
+          </div>`;
+        }
+        return `<div style="padding:0.35rem 0;border-bottom:1px solid var(--border);">
           <strong>${item.date}</strong> · ${item.mode === "exam" ? "Ujian" : "Latihan"} (${item.category}) ·
-          Total: <strong>${item.total}</strong> (TWK ${item.twk}, TIU ${item.tiu}, TKP ${item.tkp})
-        </div>
-      `).join("");
+          Skor ${item.category}: <strong>${item.catScore}/${item.catMax}</strong>
+        </div>`;
+      }).join("");
     }
 
     function startSession() {
@@ -849,13 +1064,19 @@
       const track = $("trackSelect").value;
       const durationMin = Number($("durationSelect").value);
       const doShuffleOptions = $("shuffleOptionsCheck").checked;
+      const genCount = Number($("genTiuCount").value);
 
       let pool = getUniqueBank();
+      if (category === "ALL" || category === "TIU") {
+        if (genCount > 0) {
+          pool = [...pool, ...generateDynamicTiuQuestions(genCount)];
+        }
+      }
       if (category !== "ALL") {
         pool = pool.filter((q) => q.category === category);
       }
 
-      let selected = shufflePure(pool).map((q) => {
+      const selected = shufflePure(pool).map((q) => {
         if (!doShuffleOptions || q.category === "TKP") return { ...q };
         const oldKeys = shufflePure(Object.keys(q.options));
         const nextOptions = {};
@@ -875,8 +1096,10 @@
         checkedPractice: {},
         currentIndex: 0,
         mode,
+        category,
         track,
-        secondsLeft: durationMin * 60
+        secondsLeft: durationMin * 60,
+        sessionStartedAt: Date.now()
       };
 
       stopTimer();
@@ -917,9 +1140,22 @@
 
       $("qCategory").textContent = q.category;
       $("qTopic").textContent = q.topic;
+      $("qGen").classList.toggle("hidden", !q.isGenerated);
       $("qReview").classList.toggle("hidden", !q.needsReview);
       $("qCounter").textContent = `Soal ${state.currentIndex + 1} / ${state.sessionQuestions.length}`;
       $("qText").textContent = q.question;
+
+      const drawer = $("qPassageDrawer");
+      const content = $("qPassageContent");
+      if (q.passage) {
+        content.textContent = q.passage;
+        drawer.open = false;
+        drawer.classList.remove("hidden");
+      } else {
+        content.textContent = "";
+        drawer.open = false;
+        drawer.classList.add("hidden");
+      }
 
       if (q.svg) {
         $("qSvg").innerHTML = q.svg;
@@ -997,50 +1233,75 @@
       $("answeredCount").textContent = `${answeredCount}/${state.sessionQuestions.length}`;
     }
 
+    function openFinishGuard() {
+      if (state.mode !== "exam") {
+        finishSession();
+        return;
+      }
+
+      const elapsedSec = Math.floor((Date.now() - state.sessionStartedAt) / 1000);
+      const total = state.sessionQuestions.length;
+      const answered = state.sessionQuestions.filter((q) => Boolean(state.answers[q.id])).length;
+      const unanswered = total - answered;
+
+      if (elapsedSec < 5) {
+        $("confirmFinishBody").textContent =
+          `Ujian baru berjalan ${elapsedSec} detik (${unanswered} soal belum dijawab). Yakin ingin mengakhiri sekarang?`;
+      } else {
+        $("confirmFinishBody").textContent =
+          unanswered > 0
+            ? `Masih ada ${unanswered} dari ${total} soal yang belum dijawab. Yakin ingin mengakhiri ujian dan menghitung nilai?`
+            : `Semua ${total} soal sudah terjawab. Yakin ingin mengakhiri ujian sekarang?`;
+      }
+
+      $("confirmFinishModal").classList.remove("hidden");
+      $("cancelFinishBtn").focus();
+    }
+
+    function closeFinishGuard() {
+      $("confirmFinishModal").classList.add("hidden");
+    }
+
     function finishSession() {
       stopTimer();
       let twk = 0, tiu = 0, tkp = 0;
+      let correctCount = 0, wrongCount = 0, emptyCount = 0;
       const reviewItems = [];
 
       state.sessionQuestions.forEach((q, idx) => {
         const userAns = state.answers[q.id] || null;
         let gained = 0;
-        if (userAns) {
-          if (q.category === "TWK") {
-            gained = userAns === q.answer ? 5 : 0;
-            twk += gained;
-          } else if (q.category === "TIU") {
-            gained = userAns === q.answer ? 5 : 0;
-            tiu += gained;
-          } else if (q.category === "TKP") {
-            gained = q.scores[userAns] || 0;
-            tkp += gained;
-          }
+        if (!userAns) {
+          emptyCount++;
+        } else if (q.category === "TWK") {
+          gained = userAns === q.answer ? 5 : 0;
+          twk += gained;
+          if (gained === 5) correctCount++; else wrongCount++;
+        } else if (q.category === "TIU") {
+          gained = userAns === q.answer ? 5 : 0;
+          tiu += gained;
+          if (gained === 5) correctCount++; else wrongCount++;
+        } else if (q.category === "TKP") {
+          gained = q.scores[userAns] || 0;
+          tkp += gained;
         }
         reviewItems.push({ idx: idx + 1, q, userAns, gained });
       });
 
       const total = twk + tiu + tkp;
-      let passed = false;
-      let ruleText = "";
-      if (state.track === "umum") {
-        passed = twk >= 65 && tiu >= 80 && tkp >= 166;
-        ruleText = "Syarat Umum: TWK ≥ 65, TIU ≥ 80, TKP ≥ 166";
-      } else if (state.track === "cumlaude") {
-        passed = total >= 311 && tiu >= 85;
-        ruleText = "Syarat Cum Laude / Diaspora: Total ≥ 311 dan TIU ≥ 85";
-      } else {
-        passed = total >= 286 && tiu >= 60;
-        ruleText = "Syarat Disabilitas / Papua: Total ≥ 286 dan TIU ≥ 60";
-      }
+      const maxSingle = state.sessionQuestions.length * 5;
+      const isSingleTopic = state.category !== "ALL";
+      const catScore = state.category === "TWK" ? twk : state.category === "TIU" ? tiu : tkp;
+      const pct = maxSingle > 0 ? Math.round((catScore / maxSingle) * 100) : 0;
 
       const historyRaw = localStorage.getItem(STORAGE_HISTORY_KEY);
       const history = historyRaw ? JSON.parse(historyRaw) : [];
       history.unshift({
         date: new Date().toLocaleString("id-ID"),
         mode: state.mode,
-        category: $("categorySelect").value,
-        twk, tiu, tkp, total
+        category: state.category,
+        twk, tiu, tkp, total,
+        catScore, catMax: maxSingle
       });
       localStorage.setItem(STORAGE_HISTORY_KEY, JSON.stringify(history.slice(0, 20)));
 
@@ -1048,19 +1309,44 @@
       $("timerDisplay").classList.add("hidden");
       $("resultView").classList.remove("hidden");
 
-      $("passStatus").innerHTML = `
-        <p class="${passed ? "status-pass" : "status-fail"}">
-          ${passed ? "Memenuhi Ambang Batas" : "Belum Memenuhi Ambang Batas (atau soal sesi lebih sedikit dari paket penuh 110 soal)"}
-        </p>
-        <p class="muted">${ruleText}</p>
-      `;
+      if (isSingleTopic) {
+        $("passStatus").innerHTML = `
+          <p><strong>Evaluasi Fokus: ${state.category}</strong></p>
+          <p class="muted">Menampilkan skor khusus kategori ${state.category} (bukan passing grade gabungan SKD).</p>
+        `;
+        $("scoreSummary").innerHTML = `
+          <div class="stat"><div class="label">Skor ${state.category}</div><div class="value">${catScore} / ${maxSingle}</div></div>
+          <div class="stat"><div class="label">Persentase</div><div class="value">${pct}%</div></div>
+          <div class="stat"><div class="label">Terjawab</div><div class="value">${state.sessionQuestions.length - emptyCount} / ${state.sessionQuestions.length}</div></div>
+          <div class="stat"><div class="label">${state.category === "TKP" ? "Kosong" : "Benar / Salah"}</div><div class="value">${state.category === "TKP" ? emptyCount : `${correctCount} / ${wrongCount}`}</div></div>
+        `;
+      } else {
+        let passed = false;
+        let ruleText = "";
+        if (state.track === "umum") {
+          passed = twk >= 65 && tiu >= 80 && tkp >= 166;
+          ruleText = "Syarat Umum: TWK ≥ 65, TIU ≥ 80, TKP ≥ 166";
+        } else if (state.track === "cumlaude") {
+          passed = total >= 311 && tiu >= 85;
+          ruleText = "Syarat Cum Laude / Diaspora: Total ≥ 311 dan TIU ≥ 85";
+        } else {
+          passed = total >= 286 && tiu >= 60;
+          ruleText = "Syarat Disabilitas / Papua: Total ≥ 286 dan TIU ≥ 60";
+        }
 
-      $("scoreSummary").innerHTML = `
-        <div class="stat"><div class="label">Total Skor</div><div class="value">${total}</div></div>
-        <div class="stat"><div class="label">TWK</div><div class="value">${twk}</div></div>
-        <div class="stat"><div class="label">TIU</div><div class="value">${tiu}</div></div>
-        <div class="stat"><div class="label">TKP</div><div class="value">${tkp}</div></div>
-      `;
+        $("passStatus").innerHTML = `
+          <p class="${passed ? "status-pass" : "status-fail"}">
+            ${passed ? "Memenuhi Ambang Batas" : "Belum Memenuhi Ambang Batas (atau jumlah soal sesi lebih sedikit dari paket penuh 110 soal)"}
+          </p>
+          <p class="muted">${ruleText}</p>
+        `;
+        $("scoreSummary").innerHTML = `
+          <div class="stat"><div class="label">Total Skor</div><div class="value">${total}</div></div>
+          <div class="stat"><div class="label">TWK</div><div class="value">${twk}</div></div>
+          <div class="stat"><div class="label">TIU</div><div class="value">${tiu}</div></div>
+          <div class="stat"><div class="label">TKP</div><div class="value">${tkp}</div></div>
+        `;
+      }
 
       $("reviewContainer").innerHTML = reviewItems.map(({ idx, q, userAns, gained }) => `
         <div class="explanation-box">
@@ -1079,6 +1365,7 @@
     $("retryBtn").onclick = startSession;
     $("backHomeBtn").onclick = () => {
       stopTimer();
+      closeFinishGuard();
       $("examView").classList.add("hidden");
       $("resultView").classList.add("hidden");
       $("timerDisplay").classList.add("hidden");
@@ -1106,7 +1393,12 @@
       state.checkedPractice[q.id] = true;
       renderQuestion();
     };
-    $("finishBtn").onclick = finishSession;
+    $("finishBtn").onclick = openFinishGuard;
+    $("cancelFinishBtn").onclick = closeFinishGuard;
+    $("confirmFinishBtn").onclick = () => {
+      closeFinishGuard();
+      finishSession();
+    };
     $("reviewToggleBtn").onclick = () => {
       $("reviewContainer").classList.toggle("hidden");
     };
@@ -1124,6 +1416,10 @@
     };
 
     document.addEventListener("keydown", (e) => {
+      if (!$("confirmFinishModal").classList.contains("hidden")) {
+        if (e.key === "Escape") closeFinishGuard();
+        return;
+      }
       if ($("examView").classList.contains("hidden")) return;
       if (e.key === "ArrowLeft") $("prevBtn").click();
       if (e.key === "ArrowRight") $("nextBtn").click();
