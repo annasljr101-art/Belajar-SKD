@@ -1,606 +1,3 @@
-
-Gemini
-Percakapan baru
-Koleksi
-Gambar
-Dijadwalkan
-Sesuaikan
-
-Selengkapnya
-Notebook baru
-Fifty Shades of Hedging
-Panduan SKD dan TIU CPNS 2026
-Untitled notebook
-Semua notebook
-Analisis Dokumen Seleksi
-Protokol Produksi Esai
-Pembuatan Web Portofolio
-Alternatif Pembesar Layar Mouse
-Pembersihan Rutin Laptop
-Inisiasi Kurikulum Kemandirian
-Strategi Belajar CPNS
-Mengelola Soal GitHub
-Paradoks Sosial Manusia
-Cara Silence Audio
-Di Balik Farmasi RS
-Evolusi Agama Masa Depan
-Status Hukum FPI
-Mic Headphone ke HP
-Status Bilangan Nol
-Cara Merapikan Jeda Napas
-Cara Silent Audio Audacity
-Fleksibilitas Bumbu Ayam Goreng
-Metafisika Doa Panteistik
-Ketegangan Teologis Panteisme
-Robot Pendamping Lansia
-Analisis Naskah Portofolio
-Penderitaan dan Ateisme
-Analisis Subreddit IndoExMuslim
-Menambah Teks Video
-Gender Kopi Susu
-Cara Geser Klip
-Cara Mengaktifkan Proxy
-Audit Analisis Inflasi
-Evaluasi Pilihan Shotcut
-Analisis Sesat Pikir
-Lenovo T14 untuk Editing
-Mengatasi File Kdenlive
-The Indifferent Universe
-Anatomi Angka Pemblokir
-Memilih Aset Visual
-Kdenlive di Lenovo T14
-Percakapan dengan Gemini
-Aku kan bikin web latihan soal pake github ya. nah, sejauh ini, tiap aku mau nambahin koleksi soal, aku tulis di kode index.html nya. nah, bisa ngga sih dibikin biar aku sebagai yang punya webnya kalo mau nambahin soal tinggal input file soalnya tanpa harus nulis kode html nya
-
-Bisa, dan secara arsitektural itu memang praktik yang lebih baik (separation of concerns). Menulis data soal langsung di dalam index.html menyulitkan pemeliharaan dan rawan merusak struktur kode jika terjadi salah ketik.
-
-Karena GitHub Pages bersifat statis (tidak memiliki backend atau server aktif seperti PHP/Python/Node.js), kamu tidak bisa membuat fitur "upload file" langsung dari browser yang otomatis tersimpan ke repositori tanpa pihak ketiga. Namun, ada beberapa pendekatan yang realistis untuk memisahkan data soal dari kode tampilan.
-
-Berikut adalah tiga pendekatan utama yang bisa dipilih, diurutkan dari yang paling efisien hingga yang paling fleksibel:
-
-1. Pemisahan ke File Data Terpisah (JSON atau CSV)
-Alih-alih menulis tag HTML (<div>, <p>, <button>) berulang kali, kamu hanya menyimpan data mentah di dalam repositori. Kode index.html cukup berisi JavaScript yang membaca file tersebut dan merendernya menjadi tampilan web secara otomatis.
-
-Mekanisme: Kamu membuat satu file misalnya soal.json (atau file per kategori seperti tiu.json, twk.json). Saat ingin menambah soal, kamu cukup mengedit file JSON tersebut—atau mengunggah file .json/.csv baru ke repositori GitHub.
-
-Kelebihan: Ringan, cepat, tidak butuh layanan eksternal, dan seluruh data tetap aman di dalam repositori GitHub-mu.
-
-Kekurangan: Kamu tetap harus melakukan commit/upload file ke GitHub setiap kali ada pembaruan, dan harus memastikan format JSON/CSV-nya valid (misalnya tidak kurang koma atau tanda kutip).
-
-2. Menggunakan Google Sheets sebagai Database
-Jika kamu ingin menambah soal lewat antarmuka tabel tanpa menyentuh GitHub sama sekali setelah pengaturan awal, kamu bisa memanfaatkan Google Sheets.
-
-Mekanisme:
-
-Buat spreadsheet berisi kolom seperti: Kategori, Pertanyaan, Opsi_A, Opsi_B, Opsi_C, Opsi_D, Kunci, Pembahasan.
-
-Publikasikan spreadsheet tersebut ke web dalam format CSV (File > Share > Publish to web > CSV).
-
-Gunakan JavaScript (fetch) di index.html untuk menarik data CSV dari tautan Google Sheets tersebut setiap kali halaman web dibuka.
-
-Kelebihan: Kamu cukup mengetik soal di spreadsheet (atau bahkan mengonversinya dari Excel/Word), dan web di GitHub akan otomatis terbarui tanpa perlu melakukan commit ulang.
-
-Kekurangan: Ada sedikit jeda waktu (cache) sekitar beberapa menit dari Google setelah kamu mengedit spreadsheet sebelum perubahannya muncul di web.
-
-3. Menggunakan Headless CMS atau Admin Panel Statis (misal: Decap CMS)
-Ini adalah pendekatan paling mendekati sistem manajemen konten sungguhan untuk situs statis.
-
-Mekanisme: Kamu memasang konfigurasi Decap CMS di dalam repositori GitHub. Nanti akan ada halaman admin (misalnya namasitus.github.io/admin). Kamu login dengan akun GitHub, lalu mengisi form input soal biasa. Saat klik Publish, CMS tersebut otomatis mengubah inputmu menjadi file JSON/Markdown dan memasukkannya ke repositori GitHub.
-
-Kelebihan: Antarmuka sangat rapi (formulir input), minim risiko kesalahan sintaks.
-
-Kekurangan: Konfigurasi awal jauh lebih rumit dibandingkan dua metode sebelumnya karena membutuhkan pengaturan autentikasi (OAuth) dengan GitHub.
-
-Perbandingan Singkat
-Metode	Cara Menambah Soal	Kerumitan Setup Awal	Risiko Error Sintaks
-File JSON / CSV di GitHub	Upload/edit file data di repo	Rendah	Sedang (harus patuh format)
-Google Sheets	Isi baris baru di spreadsheet	Rendah–Menengah	Sangat Rendah
-Headless CMS	Isi formulir di halaman admin	Tinggi	Sangat Rendah
-Untuk kebutuhan latihan soal mandiri atau koleksi pribadi, Google Sheets atau pemisahan ke file JSON adalah titik optimal antara efisiensi waktu dan kemudahan pemeliharaan.
-
-Sebelum kita masuk ke implementasi teknisnya: format file soal apa yang biasanya sudah kamu miliki sekarang (misalnya teks mentah di Word/PDF, tabel Excel, atau memang masih ditulis langsung dari nol)?
-
-Pdf sih. btw tiga-tiganya free kan
-
-Ya, ketiganya memiliki jalur penggunaan gratis di tingkat dasar, tetapi ada nuansa batasan teknis dan biaya tersembunyi yang perlu dicatat—terutama karena sumber soalmu berupa PDF.
-
-1. Status Gratis Ketiga Metode
-Metode	Tier Gratis	Batasan / Catatan Realistis
-File JSON / CSV di GitHub	Gratis (mengikuti kuota GitHub Pages/repo)	Batas ukuran file per commit di GitHub adalah 100 MB (dan disarankan jauh di bawah itu untuk performa web). Cocok untuk koleksi teks/JSON.
-Google Sheets	Gratis (akun Google standar)	Mengandalkan Publish to web (CSV) atau API dengan kuota. Tidak cocok untuk data sangat besar atau pembaruan real-time berfrekuensi tinggi.
-Decap CMS	Gratis (open-source)	Kodenya gratis, tetapi autentikasi ke GitHub dari browser membutuhkan backend OAuth/proxy (misalnya layanan pihak ketiga atau serverless function gratis dengan batas request).
-2. Kendala Utama: Sumbernya Berupa PDF
-Ini titik kritisnya: browser dan GitHub Pages tidak bisa langsung "membaca" file PDF mentah menjadi bank soal interaktif hanya dengan menempelkan file .pdf ke folder lalu mengharapkannya otomatis terurai menjadi pertanyaan, opsi jawaban, kunci, dan pembahasan.
-
-Ada dua mekanisme yang perlu dibedakan:
-
-Menampilkan PDF apa adanya (misalnya lewat <embed>/<iframe> atau PDF.js): mudah, gratis, tetapi bukan latihan soal interaktif (tidak ada skor otomatis, acak soal, atau evaluasi jawaban).
-
-Mengonversi PDF menjadi data terstruktur (JSON/CSV/Sheets): wajib dilakukan sebelum masuk ke web latihan soal.
-
-Alur Kerja Realistis untuk PDF ke Web Statis
-Ekstraksi teks/tabel: Salin teks atau gunakan alat ekstraksi PDF/OCR lokal ke format CSV/JSON (hati-hati dengan soal bergambar, diagram, atau tabel matematika—hasil ekstraksi sering berantakan).
-
-Validasi skema: Pastikan tiap baris punya struktur seragam (id, kategori, pertanyaan, opsi, jawaban, pembahasan).
-
-Penyimpanan aset gambar: Jika soal PDF memuat gambar/grafik, gambar tersebut harus dipisah menjadi file .png/.webp di repositori lalu dirujuk lewat path di JSON/Sheets.
-
-3. Rekomendasi Jalur untuk Kasusmu
-Jika targetnya tetap gratis, minim kerumitan, dan mudah dirawat:
-
-Gunakan JSON/CSV di GitHub jika kamu nyaman mengonversi PDF ke struktur data secara lokal lalu commit sekali jalan per paket soal.
-
-Gunakan Google Sheets jika setelah ekstraksi dari PDF kamu ingin merapikan, mengoreksi typo, dan menandai kunci jawaban secara visual sebelum web menarik datanya.
-
-Di antara dua opsi ekstraksi PDF itu—apakah PDF soalmu mayoritas teks polos yang bisa di-copy-paste, atau banyak gambar/diagram/rumus yang butuh OCR dan pemisahan aset?
-
-Saat ini masih teks doang, tapi kedepannya bakal banyak OCR, apalagi yang TIU
-
-Untuk soal TIU (Tes Intelegensi Umum) yang ke depannya akan banyak melibatkan OCR, masalah utamanya bukan lagi sekadar "bagaimana menaruh file ke GitHub", melainkan integritas data saat ekstraksi dan format aset visual.
-
-Pada TIU, ada tiga jenis konten yang paling sering merusak hasil OCR:
-
-Deret angka, pecahan, dan operasi bertingkat (misalnya 1/2, √x, pangkat, atau tanda minus yang terpotong).
-
-Penalaran spasial/figural (rotasi bangun, pola titik, cerminan) yang secara epistemologis tidak bisa direduksi menjadi teks OCR; wajib disimpan sebagai gambar.
-
-Tabel/matriks perbandingan yang sering kehilangan batas kolom saat di-OCR.
-
-Karena itu, asumsi "sekali OCR langsung masuk ke web" hampir selalu gagal di produksi tanpa tahap verifikasi.
-
-Arsitektur Kerja yang Sesuai untuk Kasusmu
-Pisahkan prosesnya menjadi tiga lapisan agar index.html tetap bersih dan kesalahan OCR tidak merusak tampilan:
-
-Lapisan Ekstraksi & Koreksi (Lokal, di luar GitHub Pages)
-
-Jalankan OCR pada PDF TIU.
-
-Lakukan review manusia (terutama pada angka, simbol, dan kunci jawaban).
-
-Potong bagian figural/diagram menjadi file gambar terpisah (misalnya assets/tiu/q012.png).
-
-Lapisan Penyimpanan Data Terstruktur
-
-Gunakan file JSON per paket/kategori di repositori (misalnya data/tiu-paket-1.json) atau Google Sheets yang dipublikasikan ke CSV.
-
-Tiap item soal menyimpan referensi teks dan (opsional) image path jika ada gambar.
-
-Lapisan Render (index.html + JS)
-
-Memuat daftar paket soal (manifest/indeks), lalu merender soal yang dipilih beserta gambar pendukungnya.
-
-Contoh Skema JSON yang Tahan Banting untuk TIU
-JSON
-
-Tree
-
-Kode
-
-[
-
-Copy path
-
-0
-:
-{
-
-Copy path
-id
-:
-"TIU-001"
-
-Copy path
-kategori
-:
-"TIU"
-
-Copy path
-subkategori
-:
-"Figural"
-
-Copy path
-pertanyaan
-:
-"Perhatikan pola perubahan bangun berikut."
-
-Copy path
-gambar
-:
-"assets/tiu/tiu-001-soal.png"
-
-Copy path
-
-opsi
-:
-{
-
-Copy path
-
-A
-:
-{ … }
-2 keys
-
-Copy path
-
-B
-:
-{ … }
-2 keys
-
-Copy path
-
-C
-:
-{ … }
-2 keys
-
-Copy path
-
-D
-:
-{ … }
-2 keys
-
-Copy path
-
-E
-:
-{ … }
-2 keys
-
-Copy path
-kunci
-:
-"C"
-
-Copy path
-pembahasan
-:
-"Rotasi 90 derajat searah jarum jam pada setiap langkah."
-
-Copy path
-Keuntungan struktur ini:
-
-Soal numerik/verbal cukup mengisi teks dan mengosongkan gambar.
-
-Soal figural bisa memakai gambar tanpa mengubah logika kuis di index.html.
-
-Jika ada kesalahan OCR pada satu paket, perbaikannya terisolasi di file JSON paket tersebut.
-
-Catatan Risiko pada Jalur "Gratis"
-Google Sheets + Gambar: Sheets tidak menyimpan file gambar lokal untuk di-host langsung sebagai aset statis yang rapi; gambar tetap perlu di-host di repo GitHub (atau storage lain), sehingga alurnya tetap menyentuh GitHub.
-
-JSON di GitHub + Banyak Gambar TIU: Ukuran repo akan naik lebih cepat karena aset .png/.webp opsi jawaban. Kompresi gambar sebelum commit dan pemecahan per paket jauh lebih penting daripada format JSON-nya sendiri.
-
-Validasi sebelum publish: Tambahkan cek sederhana (misalnya skrip validasi JSON lokal) agar missing field atau typo pada kunci tidak membuat kuis macet saat dibuka.
-
-Untuk langkah konkret berikutnya: apakah kamu lebih memilih pemisahan file JSON per paket di GitHub (supaya gambar dan data soal satu tempat), atau Google Sheets untuk teks + GitHub untuk gambar?
-
-Aha, aing ada idea. upload aja JSON kaya biasa, nah, nanti kita suruh index.html ngegenerate tabe, atau si diagramnya
-
-Ide itu valid secara teknis dan sangat efisien untuk dua hal yang memang krusial di repositori statis: ukuran file tetap kecil (teks jauh lebih ringan daripada PNG) dan perubahan mudah diedit langsung di file JSON.
-
-Namun, perlu dibedakan mana yang bisa dan layak digenerate otomatis oleh index.html, dan mana yang tidak efisien atau rawan gagal.
-
-1. Yang Sangat Layak Digenerate dari JSON
-Tabel & Matriks Perbandingan: Cukup kirim data array di JSON, lalu JavaScript merendernya menjadi elemen HTML <table>. Hasilnya tajam di semua ukuran layar dan jauh lebih mudah diedit daripada gambar.
-
-Grafik & Diagram Statistik (Bar, Line, Pie): Bisa dirender menggunakan library ringan seperti Chart.js atau SVG sederhana dari angka-angka di JSON. Cocok untuk soal interpretasi data TIU.
-
-Rumus Matematika / Pecahan: Menggunakan MathJax atau KaTeX sehingga string LaTeX seperti \frac{1}{2} + \sqrt{x} di JSON otomatis tampil rapi sebagai rumus, tanpa butuh gambar.
-
-2. Yang Kurang Efisien jika Dipaksa Generate
-Penalaran Figural / Spasial Kompleks (pola bangun, rotasi rumit, lipatan kubus/jaring-jaring): Secara teknis bisa digambar pakai SVG atau Canvas lewat kode, tetapi biaya waktunya tinggi. Menulis instruksi koordinat poligon/rotasi di JSON untuk satu soal figural sering kali jauh lebih lama dan lebih rawan bug dibandingkan memotong gambarnya dari PDF dan menyimpannya sebagai .png/.webp.
-
-Contoh Implementasi Skema JSON Hibrida
-Kamu bisa menambahkan properti tipe_visual di dalam JSON agar index.html tahu kapan harus merender tabel, grafik, atau jatuh kembali ke gambar biasa:
-
-JSON
-
-Tree
-
-Kode
-
-{
-
-Copy path
-id
-:
-"TIU-014"
-
-Copy path
-pertanyaan
-:
-"Berdasarkan tabel penjualan berikut, berapakah rata-rata kenaikan pada kuartal II?"
-
-Copy path
-
-visual
-:
-{
-
-Copy path
-tipe
-:
-"tabel"
-
-Copy path
-
-header
-:
-[
-
-Copy path
-0
-:
-"Bulan"
-
-Copy path
-1
-:
-"Cabang A"
-
-Copy path
-2
-:
-"Cabang B"
-
-Copy path
-
-baris
-:
-[
-
-Copy path
-
-0
-:
-[ … ]
-3 item
-
-Copy path
-
-1
-:
-[ … ]
-3 item
-
-Copy path
-
-2
-:
-[ … ]
-3 item
-
-Copy path
-
-opsi
-:
-{
-
-Copy path
-A
-:
-"10"
-
-Copy path
-B
-:
-"15"
-
-Copy path
-C
-:
-"20"
-
-Copy path
-D
-:
-"25"
-
-Copy path
-kunci
-:
-"B"
-
-Copy path
-Jika nanti ada soal figural yang memang rumit, kamu cukup ubah bagian visual menjadi:
-
-JSON
-"visual": {
-  "tipe": "gambar",
-  "src": "assets/tiu/tiu-015.png"
-}
-Dengan pendekatan ini, kamu mendapatkan efisiensi terbaik: data numerik/tabel/grafik dirender secara dinamis dari teks JSON (tajam, ringan, mudah direvisi), sedangkan gambar figural kompleks tetap ditangani sebagai aset statis tanpa membuang waktu membuat generator SVG untuk setiap pola soal baru.
-
-Apakah kamu ingin mulai menyusun contoh kode JavaScript di index.html untuk membaca JSON dengan dukungan tabel dan gambar seperti ini?
-
-Gambar figural lama nulisnya? no problemo. ya.... kalo emang diperlukan, kan di kodenya yangvaku buat, kalo ada soal matematika, kan komputer bisa ngitung sendiri, jadi tak kasih kode biar dia bisa generate soal otomatis. nah, untuk figural kaya gitu aja kalo suatu saat males nulis
-
-Logika dasarnya masuk akal: kalau soal matematika bisa dibangkitkan secara algoritmik (parameternya diacak, jawabannya dihitung), maka secara teori soal figural juga bisa memakai prinsip yang sama—bukan "menulis koordinat manual per soal", melainkan membuat generator primitif di kode yang merakit bentuk dari parameter.
-
-Hanya saja, ada perbedaan tingkat kesulitan yang sangat tajam antara generator matematika dan generator figural:
-
-1. Mengapa Generator Matematika Lebih Murah
-Domainnya diskret dan terstruktur jelas: aritmetika, deret, persamaan linear.
-
-Verifikasi kebenarannya deterministik (cukup jalankan fungsi solusi yang sama atau solver kecil).
-
-Variasi ratusan soal bisa lahir dari satu rumus + seed acak.
-
-2. Di Mana Generator Figural Mulai Mahal
-Komposisi vs. Validitas Kognitif: Menggambar persegi, segitiga, panah, titik, atau rotasi 90°/180° lewat SVG/Canvas memang mudah. Yang sulit adalah menjamin hanya ada satu jawaban yang paling benar dan distraktor (opsi pengecoh) tidak secara kebetulan memenuhi pola lain.
-
-Kasus Tepi (Edge Cases): Rotasi pada bentuk simetris (misalnya persegi polos atau garis lurus) sering menghasilkan dua opsi yang tampak identik secara visual, padahal kuncinya cuma satu.
-
-Ketergantungan pada Library Eksternal: Kalau pakai library grafik/diagram di browser, kamu masih harus memastikan versi dan CDN-nya stabil di GitHub Pages; kalau pakai SVG murni, kamu yang menanggung logika transformasi dan bounding box.
-
-Pola Kompromi yang Paling Masuk Akal (Tanpa Menulis Koordinat Tiap Soal)
-Daripada memilih ekstrem antara "crop PNG manual semua" atau "bikin engine AI/CAD figural dari nol", kamu bisa pakai generator mini berbasis template primitif di index.html khusus untuk pola yang sering muncul:
-
-Template Transformasi Dasar (cukup simpan parameter di JSON, bukan path SVG mentah):
-
-bentuk: segitiga | panah | kotak | lingkaran
-
-rotasi_derajat: 0, 90, 180, 270
-
-isi: kosong | arsir | penuh
-
-jumlah_titik: 1–4
-
-Aturan Fallback: Jika pola soal melampaui template tersebut (misalnya lipatan 3D atau irisan tidak beraturan), baru jatuh ke tipe: "gambar" (file aset statis).
-
-Pisahkan Generator dari Renderer: Jangan campur kode pengacak soal dengan kode penampil kuis di satu blok yang sama; kalau generator figural menghasilkan bug, kuis berbasis JSON tetap bisa jalan.
-
-Evaluasi Singkat terhadap Rencana "Males Nulis"
-Untuk latihan mandiri / eksplorasi kode: bikin generator figural sederhana itu sah-sah saja dan justru melatih logika grafis.
-
-Untuk simulasi ujian yang mengandalkan akurasi kunci (seperti TIU): generator figural tanpa uji uniqueness (cek duplikasi antar-opsi) lebih berisiko menghasilkan kunci yang ambigu dibanding crop gambar terverifikasi.
-
-Jika kamu ingin mencoba prototipenya, pola figural mana yang paling ingin kamu jadikan template pertama—rotasi/cerminan bentuk dasar, atau deret jumlah/posisi elemen di dalam kotak?
-
-Aku mau svg. toh aku ngga nulis sendiri wkwkwk tak suruh robotku nulis svg figural paling mentok yang dia bisa
-
-Kalau beban penulisan kode SVG-nya didelegasikan ke AI ("robot"), maka hambatan utama berupa biaya waktu menulis koordinat memang turun drastis. Pendekatan itu menjadi jauh lebih layak secara teknis.
-
-Namun, pendelegasian ke AI tidak menghapus risiko validitas pada soal figural. Masalahnya bergeser dari "lama nulis" menjadi "risiko halusinasi visual dan ambiguitas logika".
-
-Berikut adalah dua risiko utama saat menyuruh AI membuat kode SVG untuk soal figural TIU, beserta cara memitigasinya:
-
-1. Risiko Halusinasi Spasial
-Model bahasa (LLM) memproses SVG sebagai teks/angka, bukan sebagai gambar yang langsung mereka "lihat". Akibatnya, cukup sering terjadi:
-
-Elemen saling menumpuk di koordinat yang sama atau terpotong di luar batas viewBox.
-
-Instruksi di teks soal berbunyi "segitiga di sudut kanan atas diputar 90 derajat", tetapi koordinat <polygon> yang dihasilkan justru mengarah ke kiri bawah.
-
-Dua opsi pengecoh (distraktor) secara visual terlihat identik karena perbedaan koordinat atau rotasinya terlalu kecil (misalnya melenceng 2–3 piksel) atau jatuh pada sumbu simetri yang sama.
-
-2. Arsitektur untuk Menjaga index.html Tetap Bersih
-Jangan menyuruh AI menghasilkan string <svg>...</svg> mentah yang panjang lalu menempelkannya langsung ke dalam kode index.html. Lakukan pemisahan seperti ini:
-
-Simpan di JSON sebagai string SVG terpisah (atau file .svg terpisah di folder assets/figural/).
-
-Standarisasi viewBox: Wajibkan prompt ke AI selalu menggunakan kanvas seragam, misalnya viewBox="0 0 100 100", dengan warna dan ketebalan garis (stroke-width) yang konsisten agar opsi A–E terlihat seragam di layar.
-
-Gunakan SVG inline di HTML: Jika dirender lewat JavaScript dari JSON, pastikan menggunakan sanitasi atau sumber yang kamu kontrol sendiri (aman karena file JSON ada di repositorimu sendiri).
-
-JSON
-
-Tree
-
-Kode
-{
-  "id": "TIU-FIG-001",
-  "pertanyaan": "Tentukan pola selanjutnya dari deret gambar berikut.",
-  "visual": {
-    "tipe": "svg",
-    "kode": "<svg viewBox='0 0 100 100' width='120' height='120'><rect x='10' y='10' width='80' height='80' fill='none' stroke='currentColor' stroke-width='3'/><circle cx='30' cy='30' r='8' fill='currentColor'/></svg>"
-  },
-  "kunci": "C"
-}
-(Penggunaan currentColor pada stroke atau fill juga penting agar warna garis otomatis mengikuti mode gelap/terang di webmu tanpa perlu mengedit ulang kode SVG-nya.)
-
-Syarat Mutlak Sebelum Dipublikasikan
-Karena AI tidak bisa menjamin akurasi spasial 100% dari teks ke piksel, tetap harus ada tahap inspeksi visual olehmu: buka halaman webnya, lihat apakah gambar soal dan opsi A–E benar-benar sesuai dengan logika di pembahasan, dan pastikan tidak ada dua opsi yang kembar.
-
-Mau coba buatkan satu contoh struktur index.html + JavaScript sederhana yang sudah bisa membaca JSON hibrida (teks, tabel, dan SVG) sekaligus?
-
-Aman, yang penting aku dah tau resikonya kan. figural kita tetep pakai svg dari AI. lagipula aku tunanetra, paling nanti pas tes diisiin, canda diisiin. lagipula juga, untuk websiteku aku ngga mau ribet yang penting logika spasialnya terasah
-
-Memang, selama batas dan risikonya sudah dipahami dengan sadar, keputusan menggunakan SVG dari AI untuk tujuan mengasah logika spasial di web latihan mandiri itu sepenuhnya rasional dan efisien.
-
-Karena fokus utamamu adalah logika spasial dan arsitektur web yang simpel tanpa ribet, ada satu praktik tambahan yang bisa sangat membantu ketika SVG digenerate dari JSON: sertakan deskripsi tekstual singkat (alt atau label) di dalam objek SVG-nya.
-
-Strukturnya bisa seperti ini:
-
-JSON
-
-Tree
-
-Kode
-{
-  "id": "TIU-FIG-001",
-  "pertanyaan": "Tentukan pola selanjutnya dari deret gambar berikut.",
-  "visual": {
-    "tipe": "svg",
-    "deskripsi": "Persegi dengan lingkaran hitam di sudut kiri atas",
-    "kode": "<svg viewBox='0 0 100 100' width='120' height='120' role='img' aria-label='Persegi dengan lingkaran hitam di sudut kiri atas'>...</svg>"
-  },
-  "kunci": "C"
-}
-Dua keuntungan langsung dari properti deskripsi / aria-label tersebut:
-
-Aksesibilitas & kejelasan struktur: Memastikan logika spasialnya tetap terbaca secara eksplisit, tidak bergantung sepenuhnya pada piksel visual.
-
-Alat audit cepat: Kamu bisa langsung membandingkan teks deskripsi dengan klaim di pembahasan tanpa harus membedah koordinat <path> atau <polygon> satu per satu.
-
-Jika kamu sudah siap untuk langsung merakitnya, berikut langkah paling minimal agar webmu bisa jalan dengan skema tersebut:
-
-Pisahkan folder di repositori menjadi data/ (untuk file .json) dan index.html.
-
-Di index.html, gunakan fetch('./data/nama-paket.json') untuk memuat array soal.
-
-Buat fungsi renderVisual(visual) sederhana yang memeriksa visual.tipe:
-
-Jika tabel, buat elemen <table>.
-
-Jika svg, masukkan visual.kode ke dalam wadah <div>.
-
-Jika gambar, buat elemen <img src="...">.
-
-Mau langsung saya buatkan contoh kode index.html + JavaScript minimalnya yang sudah mencakup fungsi renderVisual() tersebut?
-
-ini dirapihin ya. buang soal yang udah terlanjur keinput disitu tapi jangan terlalu bersih. aku masih pengen dia ngegenerate sendiri dari kisi-kisi yang ada. terus tambahin info ke dia soalan yang kita diskusiin sedari tadi. btw aku mau pake decap cms aja.
-
-File index.html yang sudah dirapikan telah siap.
-
-Ikon HTML
-index
- HTML 
-Berikut ringkasan perubahan struktural yang dilakukan pada index.html:   
-index.html
-
-Pembersihan Bank Soal Statis:
-
-Array BASE_QUESTIONS dan teks PASSAGE_IKLIM yang sebelumnya tertanam di dalam index.html telah dihapus.   
-index.html
-
-Digantikan oleh mekanisme fetch('./data/soal.json') yang memuat bank soal eksternal hasil kelolaan Decap CMS (lengkap dengan lencana CMS / JSON pada soal yang berasal dari file tersebut).
-
-Jika file ./data/soal.json belum ada atau masih kosong, aplikasi tidak akan error—ia tetap menampilkan informasi status dan mengizinkan latihan memakai generator otomatis.
-
-Generator Otomatis TIU Numerik Dipertahankan:
-
-Fungsi generateDynamicTiuQuestions() (Berhitung, Deret Angka, dan Perbandingan Kuantitatif) tetap aktif dan jumlah bawaannya dinaikkan menjadi +10 (dengan opsi hingga +20) agar web langsung bisa dipakai latihan meskipun bank JSON masih kosong.
-
-
-index.html
-Integrasi Informasi Arsitektur & Decap CMS:
-
-Menambahkan tombol tautan Admin CMS di header yang mengarah ke ./admin/.
-
-Menambahkan panel laci (<details>) di beranda yang memuat ringkasan teknis hasil diskusi: pemisahan data Decap CMS + JSON, dukungan visual hibrida (tabel, svg dengan deskripsi/label aria-label, dan gambar), serta catatan audit soal OCR/SVG.
-
-Dukungan renderVisual() Hibrida:
-
-Menggantikan render SVG tunggal sebelumnya dengan fungsi renderVisual() yang bisa membaca skema objek visual di JSON (tipe: "tabel", tipe: "svg", atau tipe: "gambar") lengkap dengan keterangan deskripsi di bawahnya, serta tetap menjaga kompatibilitas mundur jika ada soal lama yang memakai field svg langsung.
-
-
-index.html
-Untuk tahap selanjutnya agar Decap CMS berjalan penuh di GitHub Pages, kamu perlu menambahkan folder admin/ (berisi index.html loader Decap CMS dan config.yml) serta file awal data/soal.json. Apakah kamu ingin saya buatkan kedua file tersebut sekarang?
-
-
-
-
-
-
-
-Gemini adalah AI dan dapat membuat kesalahan.
-
-Diproses dan dianalisis dalam kode
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -633,14 +30,9 @@ Diproses dan dianalisis dalam kode
       font-size: var(--font-size);
       line-height: 1.6;
     }
-
     body.modal-open { overflow: hidden; }
 
-    .container {
-      max-width: 1120px;
-      margin: 0 auto;
-      padding: 1rem;
-    }
+    .container { max-width: 1120px; margin: 0 auto; padding: 1rem; }
 
     header {
       display: flex;
@@ -654,15 +46,9 @@ Diproses dan dianalisis dalam kode
       border-radius: 10px;
       margin-bottom: 1rem;
     }
-
     header h1 { margin: 0; font-size: 1.15rem; }
 
-    .controls-inline {
-      display: flex;
-      align-items: center;
-      gap: 0.5rem;
-      flex-wrap: wrap;
-    }
+    .controls-inline { display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap; }
 
     button, select, a.btn-link {
       font: inherit;
@@ -677,19 +63,10 @@ Diproses dan dianalisis dalam kode
       align-items: center;
       gap: 0.35rem;
     }
-
     button:hover:not(:disabled), a.btn-link:hover { border-color: var(--accent); }
     button:disabled { opacity: 0.55; cursor: not-allowed; }
-    button.primary {
-      background: var(--accent);
-      color: var(--accent-text);
-      border-color: var(--accent);
-      font-weight: 600;
-    }
-    button.danger {
-      border-color: var(--bad);
-      color: #fecaca;
-    }
+    button.primary { background: var(--accent); color: var(--accent-text); border-color: var(--accent); font-weight: 600; }
+    button.danger { border-color: var(--bad); color: #fecaca; }
 
     .card {
       background: var(--surface);
@@ -706,24 +83,11 @@ Diproses dan dianalisis dalam kode
       margin-bottom: 1rem;
     }
 
-    label {
-      display: block;
-      font-size: 0.9rem;
-      color: var(--muted);
-      margin-bottom: 0.25rem;
-    }
-
+    label { display: block; font-size: 0.9rem; color: var(--muted); margin-bottom: 0.25rem; }
     .hidden { display: none !important; }
 
-    .exam-layout {
-      display: grid;
-      grid-template-columns: 1fr 260px;
-      gap: 1rem;
-    }
-
-    @media (max-width: 820px) {
-      .exam-layout { grid-template-columns: 1fr; }
-    }
+    .exam-layout { display: grid; grid-template-columns: 1fr 260px; gap: 1rem; }
+    @media (max-width: 820px) { .exam-layout { grid-template-columns: 1fr; } }
 
     .badge {
       display: inline-block;
@@ -748,25 +112,6 @@ Diproses dan dianalisis dalam kode
       border: 1px solid var(--border);
     }
 
-    .info-box {
-      margin-top: 1rem;
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 0.85rem 1rem;
-      font-size: 0.92rem;
-    }
-    .info-box h3 {
-      margin: 0 0 0.5rem;
-      font-size: 0.98rem;
-      color: var(--accent);
-    }
-    .info-box ul {
-      margin: 0.35rem 0 0;
-      padding-left: 1.25rem;
-    }
-    .info-box li { margin-bottom: 0.3rem; }
-
     .passage-drawer {
       margin: 0.75rem 0;
       background: var(--surface-2);
@@ -781,7 +126,6 @@ Diproses dan dianalisis dalam kode
       color: var(--accent);
       user-select: none;
     }
-    .passage-drawer summary:hover { background: rgba(56, 189, 248, 0.08); }
     .passage-content {
       padding: 0.75rem 0.9rem;
       border-top: 1px solid var(--border);
@@ -800,32 +144,12 @@ Diproses dan dianalisis dalam kode
       margin: 0.75rem 0;
       overflow-x: auto;
     }
-    .visual-box table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 0.95em;
-    }
-    .visual-box th, .visual-box td {
-      border: 1px solid var(--border);
-      padding: 0.5rem 0.65rem;
-      text-align: left;
-    }
-    .visual-box th {
-      background: var(--surface);
-      color: var(--accent);
-    }
-    .visual-caption {
-      font-size: 0.85rem;
-      color: var(--muted);
-      margin-top: 0.45rem;
-    }
+    .visual-box table { width: 100%; border-collapse: collapse; font-size: 0.95em; }
+    .visual-box th, .visual-box td { border: 1px solid var(--border); padding: 0.5rem 0.65rem; text-align: left; }
+    .visual-box th { background: var(--surface); color: var(--accent); }
+    .visual-caption { font-size: 0.85rem; color: var(--muted); margin-top: 0.45rem; }
 
-    .options {
-      display: flex;
-      flex-direction: column;
-      gap: 0.55rem;
-      margin: 1rem 0;
-    }
+    .options { display: flex; flex-direction: column; gap: 0.55rem; margin: 1rem 0; }
     .option-btn {
       text-align: left;
       width: 100%;
@@ -839,12 +163,7 @@ Diproses dan dianalisis dalam kode
     .option-btn.correct { border-color: var(--ok); background: #052e16; }
     .option-btn.wrong { border-color: var(--bad); background: #450a0a; }
 
-    .nav-grid {
-      display: grid;
-      grid-template-columns: repeat(5, 1fr);
-      gap: 0.4rem;
-      margin-top: 0.75rem;
-    }
+    .nav-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 0.4rem; margin-top: 0.75rem; }
     .nav-num { padding: 0.4rem 0; text-align: center; font-size: 0.85rem; }
     .nav-num.answered { background: #0c4a6e; border-color: var(--accent); }
     .nav-num.current { outline: 2px solid var(--accent); font-weight: 700; }
@@ -864,12 +183,7 @@ Diproses dan dianalisis dalam kode
       gap: 0.75rem;
       margin: 1rem 0;
     }
-    .stat {
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 0.8rem;
-    }
+    .stat { background: var(--surface-2); border: 1px solid var(--border); border-radius: 8px; padding: 0.8rem; }
     .stat .label { color: var(--muted); font-size: 0.85rem; }
     .stat .value { font-size: 1.4rem; font-weight: 700; }
 
@@ -896,13 +210,7 @@ Diproses dan dianalisis dalam kode
     .muted { color: var(--muted); font-size: 0.9rem; }
     .status-pass { color: var(--ok); font-weight: 700; }
     .status-fail { color: var(--bad); font-weight: 700; }
-    .flex-between {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 0.5rem;
-    }
+    .flex-between { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.5rem; }
   </style>
 </head>
 <body>
@@ -918,11 +226,10 @@ Diproses dan dianalisis dalam kode
       </div>
     </header>
 
-    <!-- Beranda -->
     <section id="homeView" class="card">
       <p class="muted">
         Arsitektur hibrida mengacu pada kisi-kisi KepmenPANRB Nomor 674 Tahun 2026 (TWK, TIU, TKP).
-        Bank soal statis telah dibersihkan dari <code>index.html</code> dan dipindahkan ke file data JSON eksternal yang dikelola melalui <strong>Decap CMS</strong>,
+        Bank soal statis dipindahkan ke <code>./data/soal.json</code> via <strong>Decap CMS</strong>,
         dipadukan dengan <strong>generator otomatis TIU Numerik</strong>.
       </p>
 
@@ -934,7 +241,6 @@ Diproses dan dianalisis dalam kode
             <option value="practice">Latihan (Bisa cek jawaban langsung)</option>
           </select>
         </div>
-
         <div>
           <label for="categorySelect">Cakupan Materi</label>
           <select id="categorySelect">
@@ -944,7 +250,6 @@ Diproses dan dianalisis dalam kode
             <option value="TKP">TKP saja</option>
           </select>
         </div>
-
         <div>
           <label for="trackSelect">Jalur Passing Grade (2026)</label>
           <select id="trackSelect">
@@ -953,7 +258,6 @@ Diproses dan dianalisis dalam kode
             <option value="disabilitas">Disabilitas / Papua (Total ≥286, TIU ≥60)</option>
           </select>
         </div>
-
         <div>
           <label for="durationSelect">Durasi Timer (Mode Ujian)</label>
           <select id="durationSelect">
@@ -961,7 +265,6 @@ Diproses dan dianalisis dalam kode
             <option value="130">130 menit (Akomodasi Netra)</option>
           </select>
         </div>
-
         <div>
           <label for="genTiuCount">Soal TIU Numerik Otomatis</label>
           <select id="genTiuCount">
@@ -977,7 +280,7 @@ Diproses dan dianalisis dalam kode
       <div class="controls-inline" style="margin-bottom: 1rem;">
         <label style="display:flex;align-items:center;gap:0.4rem;margin:0;color:var(--text);">
           <input type="checkbox" id="shuffleOptionsCheck" checked />
-          Acak urutan opsi A–E (TWK & TIU)
+          Acak urutan opsi A–E (TWK &amp; TIU)
         </label>
       </div>
 
@@ -986,19 +289,12 @@ Diproses dan dianalisis dalam kode
         <span id="bankInfo" class="muted">Memuat bank soal dari ./data/soal.json...</span>
       </div>
 
-      <!-- Informasi Arsitektur & Catatan Teknis Diskusi -->
       <details class="passage-drawer" style="margin-top:1rem;">
         <summary>Informasi Arsitektur Web, Decap CMS &amp; Dukungan Visual (SVG / Tabel / Gambar)</summary>
         <div class="passage-content" style="white-space:normal;">
-          <p style="margin-top:0;"><strong>1. Pemisahan Data (Decap CMS + JSON):</strong> Soal tidak lagi ditulis di dalam <code>index.html</code>. Saat menambah atau mengedit soal via halaman <code>/admin/</code> (Decap CMS), data otomatis disimpan ke <code>./data/soal.json</code> di repositori GitHub.</p>
-          <p><strong>2. Dukungan Visual Hibrida (<code>visual</code>):</strong> Fungsi <code>renderVisual()</code> mendukung empat format:</p>
-          <ul>
-            <li><code>tabel</code>: Dirender otomatis menjadi elemen HTML <code>&lt;table&gt;</code> dari header dan baris di JSON.</li>
-            <li><code>svg</code>: Kode <code>&lt;svg&gt;</code> inline (misalnya untuk soal figural hasil generasi AI) dengan <code>role="img"</code> dan <code>aria-label</code> / deskripsi tekstual agar struktur spasial tetap terdokumentasi dan dapat diaudit.</li>
-            <li><code>gambar</code>: File statis (<code>.png</code>/<code>.webp</code>) hasil potongan PDF/OCR untuk soal figural kompleks.</li>
-            <li><code>teks</code>: Kosong / tanpa elemen visual tambahan.</li>
-          </ul>
-          <p style="margin-bottom:0;"><strong>3. Catatan Audit Soal OCR &amp; SVG:</strong> Untuk soal numerik/figural hasil OCR PDF atau SVG buatan AI, tetap disarankan melakukan pengecekan singkat antara deskripsi tekstual, tampilan visual, opsi pengecoh, dan pembahasan agar tidak terjadi ambiguitas kunci.</p>
+          <p style="margin-top:0;"><strong>1. Decap CMS + JSON:</strong> Data soal disimpan di <code>./data/soal.json</code>, bukan di dalam <code>index.html</code>.</p>
+          <p><strong>2. Visual Hibrida (<code>visual</code>):</strong> Mendukung <code>tabel</code>, <code>svg</code> (dengan deskripsi/<code>aria-label</code> untuk audit), dan <code>gambar</code>.</p>
+          <p style="margin-bottom:0;"><strong>3. Audit OCR &amp; SVG:</strong> Verifikasi singkat tetap diperlukan untuk mencegah ambiguitas kunci pada soal hasil OCR atau SVG buatan AI.</p>
         </div>
       </details>
 
@@ -1011,7 +307,6 @@ Diproses dan dianalisis dalam kode
       </div>
     </section>
 
-    <!-- Ruang Ujian -->
     <section id="examView" class="hidden">
       <div class="exam-layout">
         <div class="card">
@@ -1060,7 +355,6 @@ Diproses dan dianalisis dalam kode
       </div>
     </section>
 
-    <!-- Hasil -->
     <section id="resultView" class="card hidden">
       <h2>Hasil Evaluasi</h2>
       <div id="passStatus"></div>
@@ -1073,7 +367,6 @@ Diproses dan dianalisis dalam kode
     </section>
   </div>
 
-  <!-- Modal Pengaman Selesai Ujian -->
   <div id="confirmFinishModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="confirmFinishTitle">
     <div class="modal-card">
       <h3 id="confirmFinishTitle">Konfirmasi Selesai Ujian</h3>
@@ -1086,41 +379,19 @@ Diproses dan dianalisis dalam kode
   </div>
 
   <script>
-    /*
-      =========================================================
-      KONFIGURASI SUMBER DATA & DECAP CMS
-      =========================================================
-      Bank soal statis telah dikosongkan dari index.html.
-      Tambahkan soal melalui Decap CMS (/admin/) yang akan
-      menyimpan data ke ./data/soal.json.
-    */
     const CMS_DATA_URL = "./data/soal.json";
     const STORAGE_HISTORY_KEY = "belajar_skd_history_v5";
     const letters = ["A", "B", "C", "D", "E"];
-
-    // Soal contoh minimal (kosong secara default; hanya terisi jika ./data/soal.json ditemukan)
     let cmsQuestions = [];
 
     let state = {
-      sessionQuestions: [],
-      answers: {},
-      checkedPractice: {},
-      currentIndex: 0,
-      mode: "exam",
-      category: "ALL",
-      track: "umum",
-      secondsLeft: 6000,
-      sessionStartedAt: 0,
-      timerId: null,
-      cooldownId: null,
-      fontSize: 16
+      sessionQuestions: [], answers: {}, checkedPractice: {}, currentIndex: 0,
+      mode: "exam", category: "ALL", track: "umum", secondsLeft: 6000,
+      sessionStartedAt: 0, timerId: null, cooldownId: null, fontSize: 16
     };
 
     const $ = (id) => document.getElementById(id);
-
-    function randInt(min, max) {
-      return Math.floor(Math.random() * (max - min + 1)) + min;
-    }
+    const randInt = (min, max) => Math.floor(Math.random() * (max - min + 1)) + min;
 
     function shufflePure(arr) {
       const copy = [...arr];
@@ -1151,7 +422,6 @@ Diproses dan dianalisis dalam kode
       return { options, answer };
     }
 
-    // Generator Otomatis TIU Numerik berbasis kisi-kisi KepmenPANRB 674/2026
     function generateDynamicTiuQuestions(count) {
       const out = [];
       for (let i = 0; i < count; i++) {
@@ -1164,38 +434,25 @@ Diproses dan dianalisis dalam kode
           const ans = (pct / 100) * base + mult * extra;
           const { options, answer } = makeNumericOptions(ans, [5, 10, 12, 15, 20]);
           out.push({
-            id: `GEN-TIU-HIT-${i}-${Date.now()}`,
-            category: "TIU",
-            topic: "Numerik — Berhitung",
-            isGenerated: true,
-            needsReview: false,
+            id: `GEN-TIU-HIT-${i}-${Date.now()}`, category: "TIU", topic: "Numerik — Berhitung",
+            isGenerated: true, needsReview: false,
             question: `Hasil dari (${pct}% × ${base}) + (${mult} × ${extra}) adalah...`,
-            options,
-            answer,
+            options, answer,
             explanation: `${pct}% × ${base} = ${(pct / 100) * base}, lalu ${mult} × ${extra} = ${mult * extra}. Jumlahnya = ${ans}.`
           });
         } else if (kind === 1) {
-          const start = randInt(2, 15);
-          const d0 = randInt(2, 6);
-          const inc = randInt(1, 4);
+          const start = randInt(2, 15), d0 = randInt(2, 6), inc = randInt(1, 4);
           const seq = [start];
           let d = d0;
-          for (let k = 0; k < 4; k++) {
-            seq.push(seq[seq.length - 1] + d);
-            d += inc;
-          }
+          for (let k = 0; k < 4; k++) { seq.push(seq[seq.length - 1] + d); d += inc; }
           const ans = seq[seq.length - 1] + d;
           const { options, answer } = makeNumericOptions(ans, [1, 2, 3, 4, 5, 6]);
           out.push({
-            id: `GEN-TIU-DER-${i}-${Date.now()}`,
-            category: "TIU",
-            topic: "Numerik — Deret Angka",
-            isGenerated: true,
-            needsReview: false,
+            id: `GEN-TIU-DER-${i}-${Date.now()}`, category: "TIU", topic: "Numerik — Deret Angka",
+            isGenerated: true, needsReview: false,
             question: `Tentukan bilangan berikutnya dari deret: ${seq.join(", ")}, ...`,
-            options,
-            answer,
-            explanation: `Selisih awal +${d0} dan bertambah +${inc} tiap langkah, sehingga selisih berikutnya +${d}: ${seq[seq.length - 1]} + ${d} = ${ans}.`
+            options, answer,
+            explanation: `Selisih awal +${d0} dan bertambah +${inc} tiap langkah, sehingga berikutnya +${d}: ${seq[seq.length - 1]} + ${d} = ${ans}.`
           });
         } else {
           const px = [10, 20, 25, 40, 50][randInt(0, 4)];
@@ -1204,26 +461,15 @@ Diproses dan dianalisis dalam kode
           const yOffset = [-20, -10, 0, 10, 20][randInt(0, 4)];
           const y = Math.max(10, x + yOffset);
           const by = y * 2;
-          let answer = "C";
-          let expl = `x = ${x} dan y = ${y}, sehingga x = y.`;
+          let answer = "C", expl = `x = ${x} dan y = ${y}, sehingga x = y.`;
           if (x > y) { answer = "A"; expl = `x = ${x} dan y = ${y}, sehingga x > y.`; }
           if (x < y) { answer = "B"; expl = `x = ${x} dan y = ${y}, sehingga x < y.`; }
           out.push({
-            id: `GEN-TIU-PER-${i}-${Date.now()}`,
-            category: "TIU",
-            topic: "Numerik — Perbandingan Kuantitatif",
-            isGenerated: true,
-            needsReview: false,
+            id: `GEN-TIU-PER-${i}-${Date.now()}`, category: "TIU", topic: "Numerik — Perbandingan Kuantitatif",
+            isGenerated: true, needsReview: false,
             question: `Jika x = ${px}% dari ${bx} dan y = 1/2 dari ${by}, maka hubungan yang benar adalah...`,
-            options: {
-              A: "x > y",
-              B: "x < y",
-              C: "x = y",
-              D: "x = 2y",
-              E: "Tidak dapat ditentukan"
-            },
-            answer,
-            explanation: expl
+            options: { A: "x > y", B: "x < y", C: "x = y", D: "x = 2y", E: "Tidak dapat ditentukan" },
+            answer, explanation: expl
           });
         }
       }
@@ -1237,13 +483,9 @@ Diproses dan dianalisis dalam kode
         const data = await res.json();
         const items = Array.isArray(data) ? data : (Array.isArray(data.soal) ? data.soal : []);
         const map = new Map();
-        for (const q of items) {
-          if (q && q.id) map.set(q.id, { ...q, fromCms: true });
-        }
+        for (const q of items) { if (q && q.id) map.set(q.id, { ...q, fromCms: true }); }
         cmsQuestions = Array.from(map.values());
-      } catch (_) {
-        cmsQuestions = [];
-      }
+      } catch (_) { cmsQuestions = []; }
       renderBankInfo();
     }
 
@@ -1251,16 +493,13 @@ Diproses dan dianalisis dalam kode
       const twk = cmsQuestions.filter((q) => q.category === "TWK").length;
       const tiu = cmsQuestions.filter((q) => q.category === "TIU").length;
       const tkp = cmsQuestions.filter((q) => q.category === "TKP").length;
-      if (cmsQuestions.length === 0) {
-        $("bankInfo").textContent = "Bank JSON/CMS: 0 soal (siap diisi via Decap CMS). Gunakan generator TIU otomatis untuk latihan.";
-      } else {
-        $("bankInfo").textContent = `Bank JSON/CMS: ${cmsQuestions.length} soal (${twk} TWK, ${tiu} TIU, ${tkp} TKP)`;
-      }
+      $("bankInfo").textContent = cmsQuestions.length === 0
+        ? "Bank JSON/CMS: 0 soal (siap diisi via Decap CMS). Gunakan generator TIU otomatis."
+        : `Bank JSON/CMS: ${cmsQuestions.length} soal (${twk} TWK, ${tiu} TIU, ${tkp} TKP)`;
     }
 
     function renderVisual(container, q) {
       container.innerHTML = "";
-      // Dukungan skema baru: q.visual = { tipe: "tabel" | "svg" | "gambar", ... }
       if (q.visual && typeof q.visual === "object") {
         const { tipe, deskripsi, header, baris, kode, src } = q.visual;
         if (tipe === "tabel" && Array.isArray(header) && Array.isArray(baris)) {
@@ -1268,152 +507,71 @@ Diproses dan dianalisis dalam kode
           if (deskripsi) table.setAttribute("aria-label", deskripsi);
           const thead = document.createElement("thead");
           const trHead = document.createElement("tr");
-          header.forEach((h) => {
-            const th = document.createElement("th");
-            th.textContent = h;
-            trHead.appendChild(th);
-          });
+          header.forEach((h) => { const th = document.createElement("th"); th.textContent = h; trHead.appendChild(th); });
           thead.appendChild(trHead);
           table.appendChild(thead);
-
           const tbody = document.createElement("tbody");
           baris.forEach((row) => {
             const tr = document.createElement("tr");
-            row.forEach((cell) => {
-              const td = document.createElement("td");
-              td.textContent = cell;
-              tr.appendChild(td);
-            });
+            row.forEach((cell) => { const td = document.createElement("td"); td.textContent = cell; tr.appendChild(td); });
             tbody.appendChild(tr);
           });
           table.appendChild(tbody);
           container.appendChild(table);
-          if (deskripsi) {
-            const cap = document.createElement("div");
-            cap.className = "visual-caption";
-            cap.textContent = `Deskripsi: ${deskripsi}`;
-            container.appendChild(cap);
-          }
+          if (deskripsi) { const cap = document.createElement("div"); cap.className = "visual-caption"; cap.textContent = `Deskripsi: ${deskripsi}`; container.appendChild(cap); }
           container.classList.remove("hidden");
           return;
         }
         if (tipe === "svg" && kode) {
           container.innerHTML = kode;
-          if (deskripsi) {
-            const cap = document.createElement("div");
-            cap.className = "visual-caption";
-            cap.textContent = `Deskripsi SVG: ${deskripsi}`;
-            container.appendChild(cap);
-          }
+          if (deskripsi) { const cap = document.createElement("div"); cap.className = "visual-caption"; cap.textContent = `Deskripsi SVG: ${deskripsi}`; container.appendChild(cap); }
           container.classList.remove("hidden");
           return;
         }
         if (tipe === "gambar" && src) {
           const img = document.createElement("img");
-          img.src = src;
-          img.alt = deskripsi || "Gambar soal";
-          img.style.maxWidth = "100%";
-          img.style.height = "auto";
-          img.style.borderRadius = "6px";
+          img.src = src; img.alt = deskripsi || "Gambar soal"; img.style.maxWidth = "100%"; img.style.height = "auto";
           container.appendChild(img);
-          if (deskripsi) {
-            const cap = document.createElement("div");
-            cap.className = "visual-caption";
-            cap.textContent = deskripsi;
-            container.appendChild(cap);
-          }
           container.classList.remove("hidden");
           return;
         }
       }
-
-      // Kompatibilitas mundur jika soal lama memakai field q.svg langsung
-      if (q.svg) {
-        container.innerHTML = q.svg;
-        container.classList.remove("hidden");
-        return;
-      }
-
+      if (q.svg) { container.innerHTML = q.svg; container.classList.remove("hidden"); return; }
       container.classList.add("hidden");
     }
 
-    function formatTime(sec) {
-      const m = Math.floor(sec / 60).toString().padStart(2, "0");
-      const s = (sec % 60).toString().padStart(2, "0");
-      return `${m}:${s}`;
-    }
+    const formatTime = (sec) => `${Math.floor(sec / 60).toString().padStart(2, "0")}:${(sec % 60).toString().padStart(2, "0")}`;
 
     function renderHistory() {
-      const raw = localStorage.getItem(STORAGE_HISTORY_KEY);
-      const list = raw ? JSON.parse(raw) : [];
+      const list = JSON.parse(localStorage.getItem(STORAGE_HISTORY_KEY) || "[]");
       const el = $("historyList");
-      if (!list.length) {
-        el.textContent = "Belum ada riwayat.";
-        return;
-      }
-      el.innerHTML = list.slice(0, 6).map((item) => {
-        if (item.category === "ALL") {
-          return `<div style="padding:0.35rem 0;border-bottom:1px solid var(--border);">
-            <strong>${item.date}</strong> · ${item.mode === "exam" ? "Ujian" : "Latihan"} (ALL) ·
-            Total: <strong>${item.total}</strong> (TWK ${item.twk}, TIU ${item.tiu}, TKP ${item.tkp})
-          </div>`;
-        }
-        return `<div style="padding:0.35rem 0;border-bottom:1px solid var(--border);">
-          <strong>${item.date}</strong> · ${item.mode === "exam" ? "Ujian" : "Latihan"} (${item.category}) ·
-          Skor ${item.category}: <strong>${item.catScore}/${item.catMax}</strong>
-        </div>`;
-      }).join("");
+      if (!list.length) { el.textContent = "Belum ada riwayat."; return; }
+      el.innerHTML = list.slice(0, 6).map((item) => item.category === "ALL"
+        ? `<div style="padding:0.35rem 0;border-bottom:1px solid var(--border);"><strong>${item.date}</strong> · ${item.mode === "exam" ? "Ujian" : "Latihan"} (ALL) · Total: <strong>${item.total}</strong> (TWK ${item.twk}, TIU ${item.tiu}, TKP ${item.tkp})</div>`
+        : `<div style="padding:0.35rem 0;border-bottom:1px solid var(--border);"><strong>${item.date}</strong> · ${item.mode === "exam" ? "Ujian" : "Latihan"} (${item.category}) · Skor: <strong>${item.catScore}/${item.catMax}</strong></div>`
+      ).join("");
     }
 
     function startSession() {
-      const mode = $("modeSelect").value;
-      const category = $("categorySelect").value;
-      const track = $("trackSelect").value;
-      const durationMin = Number($("durationSelect").value);
-      const doShuffleOptions = $("shuffleOptionsCheck").checked;
+      const mode = $("modeSelect").value, category = $("categorySelect").value, track = $("trackSelect").value;
+      const durationMin = Number($("durationSelect").value), doShuffleOptions = $("shuffleOptionsCheck").checked;
       const genCount = Number($("genTiuCount").value);
 
       let pool = [...cmsQuestions];
-      if ((category === "ALL" || category === "TIU") && genCount > 0) {
-        pool = [...pool, ...generateDynamicTiuQuestions(genCount)];
-      }
-      if (category !== "ALL") {
-        pool = pool.filter((q) => q.category === category);
-      }
-
-      if (pool.length === 0) {
-        alert("Tidak ada soal tersedia untuk cakupan ini. Tambahkan soal melalui Decap CMS (/admin/) atau naikkan jumlah Soal TIU Numerik Otomatis.");
-        return;
-      }
+      if ((category === "ALL" || category === "TIU") && genCount > 0) pool = [...pool, ...generateDynamicTiuQuestions(genCount)];
+      if (category !== "ALL") pool = pool.filter((q) => q.category === category);
+      if (!pool.length) { alert("Tidak ada soal tersedia. Tambah via Decap CMS (/admin/) atau aktifkan generator TIU."); return; }
 
       const selected = shufflePure(pool).map((q) => {
         if (!doShuffleOptions || q.category === "TKP" || !q.options) return { ...q };
-        const oldKeys = shufflePure(Object.keys(q.options));
-        const nextOptions = {};
+        const oldKeys = shufflePure(Object.keys(q.options)), nextOptions = {};
         let nextAnswer = q.answer;
-        oldKeys.forEach((oldKey, idx) => {
-          const newKey = letters[idx];
-          nextOptions[newKey] = q.options[oldKey];
-          if (oldKey === q.answer) nextAnswer = newKey;
-        });
+        oldKeys.forEach((oldKey, idx) => { const newKey = letters[idx]; nextOptions[newKey] = q.options[oldKey]; if (oldKey === q.answer) nextAnswer = newKey; });
         return { ...q, options: nextOptions, answer: nextAnswer };
       });
 
-      state = {
-        ...state,
-        sessionQuestions: selected,
-        answers: {},
-        checkedPractice: {},
-        currentIndex: 0,
-        mode,
-        category,
-        track,
-        secondsLeft: durationMin * 60,
-        sessionStartedAt: Date.now()
-      };
-
-      stopTimer();
-      closeFinishGuard();
+      state = { ...state, sessionQuestions: selected, answers: {}, checkedPractice: {}, currentIndex: 0, mode, category, track, secondsLeft: durationMin * 60, sessionStartedAt: Date.now() };
+      stopTimer(); closeFinishGuard();
 
       if (mode === "exam") {
         $("timerDisplay").classList.remove("hidden");
@@ -1421,42 +579,21 @@ Diproses dan dianalisis dalam kode
         state.timerId = setInterval(() => {
           state.secondsLeft -= 1;
           $("timerDisplay").textContent = formatTime(Math.max(0, state.secondsLeft));
-          if (state.secondsLeft <= 0) {
-            stopTimer();
-            finishSession();
-          }
+          if (state.secondsLeft <= 0) { stopTimer(); finishSession(); }
         }, 1000);
-      } else {
-        $("timerDisplay").classList.add("hidden");
-      }
+      } else { $("timerDisplay").classList.add("hidden"); }
 
-      $("homeView").classList.add("hidden");
-      $("resultView").classList.add("hidden");
-      $("examView").classList.remove("hidden");
-      $("backHomeBtn").classList.remove("hidden");
-
-      renderQuestion();
-      renderNav();
+      $("homeView").classList.add("hidden"); $("resultView").classList.add("hidden");
+      $("examView").classList.remove("hidden"); $("backHomeBtn").classList.remove("hidden");
+      renderQuestion(); renderNav();
     }
 
-    function stopTimer() {
-      if (state.timerId) {
-        clearInterval(state.timerId);
-        state.timerId = null;
-      }
-    }
-
-    function clearCooldown() {
-      if (state.cooldownId) {
-        clearInterval(state.cooldownId);
-        state.cooldownId = null;
-      }
-    }
+    function stopTimer() { if (state.timerId) { clearInterval(state.timerId); state.timerId = null; } }
+    function clearCooldown() { if (state.cooldownId) { clearInterval(state.cooldownId); state.cooldownId = null; } }
 
     function renderQuestion() {
       const q = state.sessionQuestions[state.currentIndex];
       if (!q) return;
-
       $("qCategory").textContent = q.category;
       $("qTopic").textContent = q.topic || "Umum";
       $("qGen").classList.toggle("hidden", !q.isGenerated);
@@ -1465,23 +602,14 @@ Diproses dan dianalisis dalam kode
       $("qCounter").textContent = `Soal ${state.currentIndex + 1} / ${state.sessionQuestions.length}`;
       $("qText").textContent = q.question;
 
-      const drawer = $("qPassageDrawer");
-      const content = $("qPassageContent");
-      if (q.passage) {
-        content.textContent = q.passage;
-        drawer.open = false;
-        drawer.classList.remove("hidden");
-      } else {
-        content.textContent = "";
-        drawer.open = false;
-        drawer.classList.add("hidden");
-      }
+      const drawer = $("qPassageDrawer"), content = $("qPassageContent");
+      if (q.passage) { content.textContent = q.passage; drawer.open = false; drawer.classList.remove("hidden"); }
+      else { content.textContent = ""; drawer.open = false; drawer.classList.add("hidden"); }
 
       renderVisual($("qVisual"), q);
 
       const selectedKey = state.answers[q.id];
       const isChecked = state.mode === "practice" && state.checkedPractice[q.id];
-
       const container = $("optionsContainer");
       container.innerHTML = "";
       Object.entries(q.options || {}).forEach(([key, text]) => {
@@ -1498,15 +626,8 @@ Diproses dan dianalisis dalam kode
             if (key === q.answer) btn.classList.add("correct");
             else if (selectedKey === key) btn.classList.add("wrong");
           }
-        } else {
-          btn.textContent = `${key}. ${text}`;
-        }
-
-        btn.onclick = () => {
-          state.answers[q.id] = key;
-          renderQuestion();
-          renderNav();
-        };
+        } else { btn.textContent = `${key}. ${text}`; }
+        btn.onclick = () => { state.answers[q.id] = key; renderQuestion(); renderNav(); };
         container.appendChild(btn);
       });
 
@@ -1514,36 +635,22 @@ Diproses dan dianalisis dalam kode
       const exp = $("practiceExplanation");
       if (isChecked) {
         exp.classList.remove("hidden");
-        exp.innerHTML = q.category === "TKP"
-          ? `<strong>Pembahasan:</strong> ${q.explanation || "-"}`
-          : `<strong>Kunci: ${q.answer}</strong><br/>${q.explanation || "-"}`;
-      } else {
-        exp.classList.add("hidden");
-      }
+        exp.innerHTML = q.category === "TKP" ? `<strong>Pembahasan:</strong> ${q.explanation || "-"}` : `<strong>Kunci: ${q.answer}</strong><br/>${q.explanation || "-"}`;
+      } else { exp.classList.add("hidden"); }
     }
 
     function renderNav() {
       const grid = $("navGrid");
       grid.innerHTML = "";
       let answeredCount = 0;
-
       state.sessionQuestions.forEach((q, idx) => {
         const btn = document.createElement("button");
-        btn.className = "nav-num";
-        btn.textContent = idx + 1;
-        if (state.answers[q.id]) {
-          btn.classList.add("answered");
-          answeredCount += 1;
-        }
+        btn.className = "nav-num"; btn.textContent = idx + 1;
+        if (state.answers[q.id]) { btn.classList.add("answered"); answeredCount += 1; }
         if (idx === state.currentIndex) btn.classList.add("current");
-        btn.onclick = () => {
-          state.currentIndex = idx;
-          renderQuestion();
-          renderNav();
-        };
+        btn.onclick = () => { state.currentIndex = idx; renderQuestion(); renderNav(); };
         grid.appendChild(btn);
       });
-
       $("answeredCount").textContent = `${answeredCount}/${state.sessionQuestions.length}`;
     }
 
@@ -1552,226 +659,80 @@ Diproses dan dianalisis dalam kode
       const total = state.sessionQuestions.length;
       const answered = state.sessionQuestions.filter((q) => Boolean(state.answers[q.id])).length;
       const unanswered = total - answered;
-      const elapsedSec = Math.floor((Date.now() - state.sessionStartedAt) / 1000);
-      const labelMode = state.mode === "exam" ? "ujian" : "latihan";
-
-      if (elapsedSec < 5) {
-        $("confirmFinishBody").textContent =
-          `Sesi ${labelMode} baru berjalan ${elapsedSec} detik (${unanswered} soal belum dijawab). Yakin ingin mengakhiri sekarang?`;
-      } else {
-        $("confirmFinishBody").textContent =
-          unanswered > 0
-            ? `Masih ada ${unanswered} dari ${total} soal yang belum dijawab. Yakin ingin mengakhiri ${labelMode} dan menghitung nilai?`
-            : `Semua ${total} soal sudah terjawab. Yakin ingin mengakhiri ${labelMode} sekarang?`;
-      }
-
-      const unlockAt = Date.now() + 1500;
-      const confirmBtn = $("confirmFinishBtn");
-      confirmBtn.disabled = true;
-      confirmBtn.textContent = "Tunggu 2d...";
-
-      $("confirmFinishModal").classList.remove("hidden");
-      document.body.classList.add("modal-open");
-      $("cancelFinishBtn").focus();
-
+      $("confirmFinishBody").textContent = unanswered > 0
+        ? `Masih ada ${unanswered} dari ${total} soal yang belum dijawab. Yakin ingin mengakhiri dan menghitung nilai?`
+        : `Semua ${total} soal sudah terjawab. Yakin ingin mengakhiri sekarang?`;
+      const unlockAt = Date.now() + 1500, confirmBtn = $("confirmFinishBtn");
+      confirmBtn.disabled = true; confirmBtn.textContent = "Tunggu 2d...";
+      $("confirmFinishModal").classList.remove("hidden"); document.body.classList.add("modal-open");
       state.cooldownId = setInterval(() => {
         const sisa = Math.ceil((unlockAt - Date.now()) / 1000);
-        if (sisa <= 0) {
-          clearCooldown();
-          confirmBtn.disabled = false;
-          confirmBtn.textContent = "Ya, Selesaikan";
-        } else {
-          confirmBtn.textContent = `Tunggu ${sisa}d...`;
-        }
+        if (sisa <= 0) { clearCooldown(); confirmBtn.disabled = false; confirmBtn.textContent = "Ya, Selesaikan"; }
+        else { confirmBtn.textContent = `Tunggu ${sisa}d...`; }
       }, 200);
     }
 
-    function closeFinishGuard() {
-      clearCooldown();
-      $("confirmFinishModal").classList.add("hidden");
-      document.body.classList.remove("modal-open");
-    }
+    function closeFinishGuard() { clearCooldown(); $("confirmFinishModal").classList.add("hidden"); document.body.classList.remove("modal-open"); }
 
     function finishSession() {
-      stopTimer();
-      closeFinishGuard();
-
-      let twk = 0, tiu = 0, tkp = 0;
-      let correctCount = 0, wrongCount = 0, emptyCount = 0;
+      stopTimer(); closeFinishGuard();
+      let twk = 0, tiu = 0, tkp = 0, correctCount = 0, wrongCount = 0, emptyCount = 0;
       const reviewItems = [];
-
       state.sessionQuestions.forEach((q, idx) => {
         const userAns = state.answers[q.id] || null;
         let gained = 0;
-        if (!userAns) {
-          emptyCount++;
-        } else if (q.category === "TWK") {
-          gained = userAns === q.answer ? 5 : 0;
-          twk += gained;
-          if (gained === 5) correctCount++; else wrongCount++;
-        } else if (q.category === "TIU") {
-          gained = userAns === q.answer ? 5 : 0;
-          tiu += gained;
-          if (gained === 5) correctCount++; else wrongCount++;
-        } else if (q.category === "TKP") {
-          gained = (q.scores && q.scores[userAns]) || 0;
-          tkp += gained;
-        }
+        if (!userAns) emptyCount++;
+        else if (q.category === "TWK") { gained = userAns === q.answer ? 5 : 0; twk += gained; gained === 5 ? correctCount++ : wrongCount++; }
+        else if (q.category === "TIU") { gained = userAns === q.answer ? 5 : 0; tiu += gained; gained === 5 ? correctCount++ : wrongCount++; }
+        else if (q.category === "TKP") { gained = (q.scores && q.scores[userAns]) || 0; tkp += gained; }
         reviewItems.push({ idx: idx + 1, q, userAns, gained });
       });
 
-      const total = twk + tiu + tkp;
-      const maxSingle = state.sessionQuestions.length * 5;
-      const isSingleTopic = state.category !== "ALL";
-      const catScore = state.category === "TWK" ? twk : state.category === "TIU" ? tiu : tkp;
-      const pct = maxSingle > 0 ? Math.round((catScore / maxSingle) * 100) : 0;
-
-      const historyRaw = localStorage.getItem(STORAGE_HISTORY_KEY);
-      const history = historyRaw ? JSON.parse(historyRaw) : [];
-      history.unshift({
-        date: new Date().toLocaleString("id-ID"),
-        mode: state.mode,
-        category: state.category,
-        twk, tiu, tkp, total,
-        catScore, catMax: maxSingle
-      });
+      const total = twk + tiu + tkp, maxSingle = state.sessionQuestions.length * 5;
+      const history = JSON.parse(localStorage.getItem(STORAGE_HISTORY_KEY) || "[]");
+      history.unshift({ date: new Date().toLocaleString("id-ID"), mode: state.mode, category: state.category, twk, tiu, tkp, total, catScore: state.category === "TWK" ? twk : state.category === "TIU" ? tiu : tkp, catMax: maxSingle });
       localStorage.setItem(STORAGE_HISTORY_KEY, JSON.stringify(history.slice(0, 20)));
 
-      $("examView").classList.add("hidden");
-      $("timerDisplay").classList.add("hidden");
-      $("resultView").classList.remove("hidden");
-
-      if (isSingleTopic) {
-        $("passStatus").innerHTML = `
-          <p><strong>Evaluasi Fokus: ${state.category}</strong></p>
-          <p class="muted">Menampilkan skor khusus kategori ${state.category} (bukan passing grade gabungan SKD).</p>
-        `;
-        $("scoreSummary").innerHTML = `
-          <div class="stat"><div class="label">Skor ${state.category}</div><div class="value">${catScore} / ${maxSingle}</div></div>
-          <div class="stat"><div class="label">Persentase</div><div class="value">${pct}%</div></div>
-          <div class="stat"><div class="label">Terjawab</div><div class="value">${state.sessionQuestions.length - emptyCount} / ${state.sessionQuestions.length}</div></div>
-          <div class="stat"><div class="label">${state.category === "TKP" ? "Kosong" : "Benar / Salah"}</div><div class="value">${state.category === "TKP" ? emptyCount : `${correctCount} / ${wrongCount}`}</div></div>
-        `;
+      $("examView").classList.add("hidden"); $("timerDisplay").classList.add("hidden"); $("resultView").classList.remove("hidden");
+      if (state.category !== "ALL") {
+        const catScore = state.category === "TWK" ? twk : state.category === "TIU" ? tiu : tkp;
+        $("passStatus").innerHTML = `<p><strong>Evaluasi Fokus: ${state.category}</strong></p>`;
+        $("scoreSummary").innerHTML = `<div class="stat"><div class="label">Skor</div><div class="value">${catScore} / ${maxSingle}</div></div><div class="stat"><div class="label">Terjawab</div><div class="value">${state.sessionQuestions.length - emptyCount} / ${state.sessionQuestions.length}</div></div>`;
       } else {
-        let passed = false;
-        let ruleText = "";
-        if (state.track === "umum") {
-          passed = twk >= 65 && tiu >= 80 && tkp >= 166;
-          ruleText = "Syarat Umum: TWK ≥ 65, TIU ≥ 80, TKP ≥ 166";
-        } else if (state.track === "cumlaude") {
-          passed = total >= 311 && tiu >= 85;
-          ruleText = "Syarat Cum Laude / Diaspora: Total ≥ 311 dan TIU ≥ 85";
-        } else {
-          passed = total >= 286 && tiu >= 60;
-          ruleText = "Syarat Disabilitas / Papua: Total ≥ 286 dan TIU ≥ 60";
-        }
-
-        $("passStatus").innerHTML = `
-          <p class="${passed ? "status-pass" : "status-fail"}">
-            ${passed ? "Memenuhi Ambang Batas" : "Belum Memenuhi Ambang Batas (atau jumlah soal sesi lebih sedikit dari paket penuh 110 soal)"}
-          </p>
-          <p class="muted">${ruleText}</p>
-        `;
-        $("scoreSummary").innerHTML = `
-          <div class="stat"><div class="label">Total Skor</div><div class="value">${total}</div></div>
-          <div class="stat"><div class="label">TWK</div><div class="value">${twk}</div></div>
-          <div class="stat"><div class="label">TIU</div><div class="value">${tiu}</div></div>
-          <div class="stat"><div class="label">TKP</div><div class="value">${tkp}</div></div>
-        `;
+        const passed = state.track === "umum" ? (twk >= 65 && tiu >= 80 && tkp >= 166) : state.track === "cumlaude" ? (total >= 311 && tiu >= 85) : (total >= 286 && tiu >= 60);
+        $("passStatus").innerHTML = `<p class="${passed ? "status-pass" : "status-fail"}">${passed ? "Memenuhi Ambang Batas" : "Belum Memenuhi Ambang Batas"}</p>`;
+        $("scoreSummary").innerHTML = `<div class="stat"><div class="label">Total</div><div class="value">${total}</div></div><div class="stat"><div class="label">TWK</div><div class="value">${twk}</div></div><div class="stat"><div class="label">TIU</div><div class="value">${tiu}</div></div><div class="stat"><div class="label">TKP</div><div class="value">${tkp}</div></div>`;
       }
-
-      $("reviewContainer").innerHTML = reviewItems.map(({ idx, q, userAns, gained }) => `
-        <div class="explanation-box">
-          <strong>${idx}. [${q.category} — ${q.topic || "Umum"}]</strong><br/>
-          ${q.question}<br/>
-          <span class="muted">Jawaban Anda: <strong>${userAns || "Kosong"}</strong> · Poin: <strong>${gained}</strong>${q.category !== "TKP" ? ` · Kunci: <strong>${q.answer}</strong>` : ""}</span><br/>
-          <span>${q.explanation || "-"}</span>
-        </div>
-      `).join("");
-
+      $("reviewContainer").innerHTML = reviewItems.map(({ idx, q, userAns, gained }) => `<div class="explanation-box"><strong>${idx}. [${q.category} — ${q.topic || "Umum"}]</strong><br/>${q.question}<br/><span class="muted">Jawaban: <strong>${userAns || "Kosong"}</strong> · Poin: <strong>${gained}</strong></span><br/><span>${q.explanation || "-"}</span></div>`).join("");
       renderHistory();
     }
 
-    // Event bindings
     $("startBtn").onclick = startSession;
     $("retryBtn").onclick = startSession;
-    $("backHomeBtn").onclick = () => {
-      stopTimer();
-      closeFinishGuard();
-      $("examView").classList.add("hidden");
-      $("resultView").classList.add("hidden");
-      $("timerDisplay").classList.add("hidden");
-      $("backHomeBtn").classList.add("hidden");
-      $("homeView").classList.remove("hidden");
-      renderHistory();
-    };
-    $("prevBtn").onclick = () => {
-      if (state.currentIndex > 0) {
-        state.currentIndex -= 1;
-        renderQuestion();
-        renderNav();
-      }
-    };
-    $("nextBtn").onclick = () => {
-      if (state.currentIndex < state.sessionQuestions.length - 1) {
-        state.currentIndex += 1;
-        renderQuestion();
-        renderNav();
-      }
-    };
-    $("checkBtn").onclick = () => {
-      const q = state.sessionQuestions[state.currentIndex];
-      if (!q) return;
-      state.checkedPractice[q.id] = true;
-      renderQuestion();
-    };
+    $("backHomeBtn").onclick = () => { stopTimer(); closeFinishGuard(); $("examView").classList.add("hidden"); $("resultView").classList.add("hidden"); $("timerDisplay").classList.add("hidden"); $("backHomeBtn").classList.add("hidden"); $("homeView").classList.remove("hidden"); renderHistory(); };
+    $("prevBtn").onclick = () => { if (state.currentIndex > 0) { state.currentIndex--; renderQuestion(); renderNav(); } };
+    $("nextBtn").onclick = () => { if (state.currentIndex < state.sessionQuestions.length - 1) { state.currentIndex++; renderQuestion(); renderNav(); } };
+    $("checkBtn").onclick = () => { const q = state.sessionQuestions[state.currentIndex]; if (q) { state.checkedPractice[q.id] = true; renderQuestion(); } };
     $("finishBtn").onclick = openFinishGuard;
     $("cancelFinishBtn").onclick = closeFinishGuard;
     $("confirmFinishBtn").onclick = finishSession;
-    $("confirmFinishModal").addEventListener("click", (e) => {
-      if (e.target === $("confirmFinishModal")) closeFinishGuard();
-    });
-    $("reviewToggleBtn").onclick = () => {
-      $("reviewContainer").classList.toggle("hidden");
-    };
-    $("clearHistoryBtn").onclick = () => {
-      localStorage.removeItem(STORAGE_HISTORY_KEY);
-      renderHistory();
-    };
-    $("fontDown").onclick = () => {
-      state.fontSize = Math.max(13, state.fontSize - 1);
-      document.documentElement.style.setProperty("--font-size", `${state.fontSize}px`);
-    };
-    $("fontUp").onclick = () => {
-      state.fontSize = Math.min(24, state.fontSize + 1);
-      document.documentElement.style.setProperty("--font-size", `${state.fontSize}px`);
-    };
+    $("reviewToggleBtn").onclick = () => $("reviewContainer").classList.toggle("hidden");
+    $("clearHistoryBtn").onclick = () => { localStorage.removeItem(STORAGE_HISTORY_KEY); renderHistory(); };
+    $("fontDown").onclick = () => { state.fontSize = Math.max(13, state.fontSize - 1); document.documentElement.style.setProperty("--font-size", `${state.fontSize}px`); };
+    $("fontUp").onclick = () => { state.fontSize = Math.min(24, state.fontSize + 1); document.documentElement.style.setProperty("--font-size", `${state.fontSize}px`); };
 
     document.addEventListener("keydown", (e) => {
-      if (!$("confirmFinishModal").classList.contains("hidden")) {
-        if (e.key === "Escape") closeFinishGuard();
-        return;
-      }
+      if (!$("confirmFinishModal").classList.contains("hidden")) { if (e.key === "Escape") closeFinishGuard(); return; }
       if ($("examView").classList.contains("hidden")) return;
       if (e.key === "ArrowLeft") $("prevBtn").click();
       if (e.key === "ArrowRight") $("nextBtn").click();
-      const upper = e.key.toUpperCase();
-      const mapNum = { "1": "A", "2": "B", "3": "C", "4": "D", "5": "E" };
+      const upper = e.key.toUpperCase(), mapNum = { "1": "A", "2": "B", "3": "C", "4": "D", "5": "E" };
       const chosen = letters.includes(upper) ? upper : mapNum[e.key];
-      if (chosen) {
-        const q = state.sessionQuestions[state.currentIndex];
-        if (q && q.options && q.options[chosen]) {
-          state.answers[q.id] = chosen;
-          renderQuestion();
-          renderNav();
-        }
-      }
+      if (chosen) { const q = state.sessionQuestions[state.currentIndex]; if (q && q.options && q.options[chosen]) { state.answers[q.id] = chosen; renderQuestion(); renderNav(); } }
     });
 
     loadCmsBank();
     renderHistory();
   </script>
 </body>
-</html>
-index.html
-Menampilkan index.html.
+</html>s
