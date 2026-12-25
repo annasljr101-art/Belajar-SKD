@@ -50,7 +50,7 @@
 
     .controls-inline { display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap; }
 
-    button, select, a.btn-link {
+    button, select {
       font: inherit;
       color: var(--text);
       background: var(--surface-2);
@@ -58,12 +58,8 @@
       border-radius: 8px;
       padding: 0.45rem 0.85rem;
       cursor: pointer;
-      text-decoration: none;
-      display: inline-flex;
-      align-items: center;
-      gap: 0.35rem;
     }
-    button:hover:not(:disabled), a.btn-link:hover { border-color: var(--accent); }
+    button:hover:not(:disabled) { border-color: var(--accent); }
     button:disabled { opacity: 0.55; cursor: not-allowed; }
     button.primary { background: var(--accent); color: var(--accent-text); border-color: var(--accent); font-weight: 600; }
     button.danger { border-color: var(--bad); color: #fecaca; }
@@ -101,7 +97,6 @@
     }
     .badge.warn { color: var(--warn); border-color: var(--warn); }
     .badge.gen { color: #86efac; border-color: #22c55e; }
-    .badge.cms { color: #d8b4fe; border-color: #a855f7; }
 
     .timer {
       font-variant-numeric: tabular-nums;
@@ -131,23 +126,10 @@
       border-top: 1px solid var(--border);
       font-size: 0.95em;
       line-height: 1.65;
-      max-height: 320px;
+      max-height: 300px;
       overflow-y: auto;
       white-space: pre-line;
     }
-
-    .visual-box {
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 0.85rem;
-      margin: 0.75rem 0;
-      overflow-x: auto;
-    }
-    .visual-box table { width: 100%; border-collapse: collapse; font-size: 0.95em; }
-    .visual-box th, .visual-box td { border: 1px solid var(--border); padding: 0.5rem 0.65rem; text-align: left; }
-    .visual-box th { background: var(--surface); color: var(--accent); }
-    .visual-caption { font-size: 0.85rem; color: var(--muted); margin-top: 0.45rem; }
 
     .options { display: flex; flex-direction: column; gap: 0.55rem; margin: 1rem 0; }
     .option-btn {
@@ -187,6 +169,15 @@
     .stat .label { color: var(--muted); font-size: 0.85rem; }
     .stat .value { font-size: 1.4rem; font-weight: 700; }
 
+    .svg-box {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.75rem;
+      margin: 0.75rem 0;
+      overflow-x: auto;
+    }
+
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -219,7 +210,6 @@
       <h1>Belajar SKD — Simulasi CAT CPNS 2026</h1>
       <div class="controls-inline">
         <span id="timerDisplay" class="timer hidden">100:00</span>
-        <a href="./admin/" class="btn-link" title="Buka Decap CMS Admin">Admin CMS</a>
         <button id="fontDown" title="Perkecil teks">A-</button>
         <button id="fontUp" title="Perbesar teks">A+</button>
         <button id="backHomeBtn" class="hidden">Beranda</button>
@@ -228,9 +218,8 @@
 
     <section id="homeView" class="card">
       <p class="muted">
-        Arsitektur hibrida mengacu pada kisi-kisi KepmenPANRB Nomor 674 Tahun 2026 (TWK, TIU, TKP).
-        Bank soal statis dipindahkan ke <code>./data/soal.json</code> via <strong>Decap CMS</strong>,
-        dipadukan dengan <strong>generator otomatis TIU Numerik</strong>.
+        Latihan CAT SKD berbasis kisi-kisi KepmenPANRB Nomor 674 Tahun 2026 (TWK, TIU, TKP), ringkasan wacana
+        dalam laci buka-tutup, dan generator otomatis TIU Numerik. Pengacakan murni aktif di tiap sesi.
       </p>
 
       <div class="grid-setup">
@@ -238,9 +227,10 @@
           <label for="modeSelect">Mode</label>
           <select id="modeSelect">
             <option value="exam">Simulasi Ujian (CAT)</option>
-            <option value="practice">Latihan (Bisa cek jawaban langsung)</option>
+            <option value="practice">Latihan (Cek jawaban langsung)</option>
           </select>
         </div>
+
         <div>
           <label for="categorySelect">Cakupan Materi</label>
           <select id="categorySelect">
@@ -250,6 +240,7 @@
             <option value="TKP">TKP saja</option>
           </select>
         </div>
+
         <div>
           <label for="trackSelect">Jalur Passing Grade (2026)</label>
           <select id="trackSelect">
@@ -258,6 +249,7 @@
             <option value="disabilitas">Disabilitas / Papua (Total ≥286, TIU ≥60)</option>
           </select>
         </div>
+
         <div>
           <label for="durationSelect">Durasi Timer (Mode Ujian)</label>
           <select id="durationSelect">
@@ -265,14 +257,14 @@
             <option value="130">130 menit (Akomodasi Netra)</option>
           </select>
         </div>
+
         <div>
-          <label for="genTiuCount">Soal TIU Numerik Otomatis</label>
+          <label for="genTiuCount">Tambahan TIU Numerik Otomatis</label>
           <select id="genTiuCount">
-            <option value="0">0 (Hanya soal dari Decap CMS / JSON)</option>
-            <option value="5">+5 soal otomatis</option>
-            <option value="10" selected>+10 soal otomatis</option>
-            <option value="15">+15 soal otomatis</option>
-            <option value="20">+20 soal otomatis</option>
+            <option value="0">0 (Statis saja)</option>
+            <option value="5" selected>+5 soal</option>
+            <option value="10">+10 soal</option>
+            <option value="15">+15 soal</option>
           </select>
         </div>
       </div>
@@ -280,23 +272,14 @@
       <div class="controls-inline" style="margin-bottom: 1rem;">
         <label style="display:flex;align-items:center;gap:0.4rem;margin:0;color:var(--text);">
           <input type="checkbox" id="shuffleOptionsCheck" checked />
-          Acak urutan opsi A–E (TWK &amp; TIU)
+          Acak urutan opsi A–E (TWK & TIU)
         </label>
       </div>
 
       <div class="controls-inline">
         <button id="startBtn" class="primary">Mulai Sesi Baru</button>
-        <span id="bankInfo" class="muted">Memuat bank soal dari ./data/soal.json...</span>
+        <span id="bankInfo" class="muted"></span>
       </div>
-
-      <details class="passage-drawer" style="margin-top:1rem;">
-        <summary>Informasi Arsitektur Web, Decap CMS &amp; Dukungan Visual (SVG / Tabel / Gambar)</summary>
-        <div class="passage-content" style="white-space:normal;">
-          <p style="margin-top:0;"><strong>1. Decap CMS + JSON:</strong> Data soal disimpan di <code>./data/soal.json</code>, bukan di dalam <code>index.html</code>.</p>
-          <p><strong>2. Visual Hibrida (<code>visual</code>):</strong> Mendukung <code>tabel</code>, <code>svg</code> (dengan deskripsi/<code>aria-label</code> untuk audit), dan <code>gambar</code>.</p>
-          <p style="margin-bottom:0;"><strong>3. Audit OCR &amp; SVG:</strong> Verifikasi singkat tetap diperlukan untuk mencegah ambiguitas kunci pada soal hasil OCR atau SVG buatan AI.</p>
-        </div>
-      </details>
 
       <div id="historySection" class="card" style="margin-top:1rem;background:var(--surface-2);">
         <div class="flex-between">
@@ -315,19 +298,18 @@
               <span id="qCategory" class="badge">TWK</span>
               <span id="qTopic" class="badge">Topik</span>
               <span id="qGen" class="badge gen hidden">Otomatis</span>
-              <span id="qCms" class="badge cms hidden">CMS / JSON</span>
               <span id="qReview" class="badge warn hidden">Perlu cek redaksi</span>
             </div>
             <span id="qCounter" class="muted">Soal 1 / 1</span>
           </div>
 
           <details id="qPassageDrawer" class="passage-drawer hidden">
-            <summary>Lihat Teks Bacaan</summary>
+            <summary>Lihat Ringkasan Bacaan</summary>
             <div id="qPassageContent" class="passage-content"></div>
           </details>
 
           <div id="qText" style="margin-bottom:0.75rem;"></div>
-          <div id="qVisual" class="visual-box hidden"></div>
+          <div id="qSvg" class="svg-box hidden"></div>
           <div id="optionsContainer" class="options"></div>
 
           <div class="flex-between" style="margin-top:1rem;">
@@ -336,12 +318,12 @@
               <button id="nextBtn">Berikutnya →</button>
               <button id="checkBtn" class="hidden">Cek Jawaban</button>
             </div>
-            <button id="finishBtn" class="primary">Selesai &amp; Nilai</button>
+            <button id="finishBtn" class="primary">Selesai & Nilai</button>
           </div>
 
           <div id="practiceExplanation" class="explanation-box hidden"></div>
           <p class="muted" style="margin-top:0.75rem;">
-            Pintasan keyboard: <code>←</code>/<code>→</code> pindah soal, <code>A–E</code> atau <code>1–5</code> pilih opsi.
+            Keyboard: <code>←</code>/<code>→</code> pindah soal, <code>A–E</code> atau <code>1–5</code> pilih opsi.
           </p>
         </div>
 
@@ -369,7 +351,7 @@
 
   <div id="confirmFinishModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="confirmFinishTitle">
     <div class="modal-card">
-      <h3 id="confirmFinishTitle">Konfirmasi Selesai Ujian</h3>
+      <h3 id="confirmFinishTitle">Konfirmasi Selesai</h3>
       <p id="confirmFinishBody" style="margin:0 0 1rem;"></p>
       <div class="controls-inline" style="justify-content:flex-end;">
         <button id="cancelFinishBtn">Batal, Lanjut</button>
@@ -379,20 +361,309 @@
   </div>
 
   <script>
-    const CMS_DATA_URL = "./data/soal.json";
+    const PASSAGE_SUMMARY_IKLIM = [
+      "Ringkasan konteks wacana (parafrasa latihan):",
+      "- Proyeksi kenaikan suhu dan permukaan laut membahas risiko banjir pesisir di kawasan Asia, termasuk Indonesia.",
+      "- Enam negara Asia dengan populasi pesisir besar disorot sebagai kelompok rentan utama.",
+      "- Di Jakarta, tanggul laut pesisir utara diposisikan sebagai langkah jangka pendek, sementara penurunan muka tanah dipicu pengambilan air tanah berlebih.",
+      "- Upaya jangka panjang yang ditekankan adalah penurunan emisi gas rumah kaca secara global."
+    ].join("\n");
+
+    const BASE_QUESTIONS = [
+      {
+        id: "TO1-TWK-01", category: "TWK", topic: "Nasionalisme", needsReview: true,
+        question: "Gangguan keamanan bersenjata yang berupaya memisahkan wilayah dari NKRI bertentangan terutama dengan Pancasila sila ke-...",
+        options: { A: "1", B: "2", C: "3", D: "4", E: "5" },
+        answer: "C",
+        explanation: "Keutuhan wilayah dan persatuan bangsa berada pada koridor Sila Ketiga."
+      },
+      {
+        id: "TO1-TWK-02", category: "TWK", topic: "Sejarah Kebangsaan", needsReview: true,
+        question: "Munculnya sekolah swasta/partikelir pada masa pergerakan nasional banyak dipicu oleh...",
+        options: {
+          A: "Keterbatasan akses belajar formal",
+          B: "Minimnya kuota sekolah kolonial",
+          C: "Kurangnya kesadaran masyarakat",
+          D: "Dominasi sistem pendidikan kolonial",
+          E: "Orientasi kurikulum luar negeri"
+        },
+        answer: "D",
+        explanation: "Lembaga pendidikan mandiri tumbuh sebagai alternatif terhadap struktur pendidikan kolonial."
+      },
+      {
+        id: "TO1-TWK-06", category: "TWK", topic: "Empat Konsensus", needsReview: false,
+        question: "Ciri sistem demokrasi konstitusional mencakup hal berikut, kecuali...",
+        options: {
+          A: "Pemerintahan tunduk pada konstitusi",
+          B: "Partisipasi publik dalam kebijakan",
+          C: "Peradilan yang independen",
+          D: "Pemaksaan kehendak mayoritas atas hak dasar",
+          E: "Pemilu yang jujur dan adil"
+        },
+        answer: "D",
+        explanation: "Demokrasi mengatur penyaluran aspirasi secara tertib, bukan pemaksaan pendapat."
+      },
+      {
+        id: "TO1-TWK-07", category: "TWK", topic: "Nasionalisme", needsReview: true,
+        question: "Penyatuan kelompok sosial-budaya beragam dalam bingkai NKRI di bawah semboyan Bhinneka Tunggal Ika disebut...",
+        options: { A: "Integrasi nasional", B: "Pandangan hidup", C: "Geopolitik", D: "Nasionalisme etnik", E: "Federasi" },
+        answer: "A",
+        explanation: "Integrasi nasional merujuk pada kohesi sosial dan politik lintas keberagaman."
+      },
+      {
+        id: "TO1-TWK-19", category: "TWK", topic: "Empat Konsensus", needsReview: false,
+        question: "Bantuan sosial bersasaran bagi kelompok rentan saat krisis ekonomi paling selaras dengan sila...",
+        options: {
+          A: "Ketuhanan Yang Maha Esa",
+          B: "Kemanusiaan yang adil dan beradab",
+          C: "Persatuan Indonesia",
+          D: "Kerakyatan dalam permusyawaratan",
+          E: "Keadilan sosial bagi seluruh rakyat Indonesia"
+        },
+        answer: "E",
+        explanation: "Perlindungan dan pemerataan kesejahteraan mencerminkan Sila Kelima."
+      },
+      {
+        id: "TO1-TWK-21", category: "TWK", topic: "Nasionalisme", needsReview: true,
+        question: "Inisiatif warga saling membantu kebutuhan pokok saat darurat menggambarkan penguatan...",
+        options: { A: "Sila 1", B: "Sila 2", C: "Sila 3", D: "Sila 4", E: "Sila 5" },
+        answer: "C",
+        explanation: "Solidaritas lintas warga memperkokoh persatuan sosial."
+      },
+      {
+        id: "TO1-TWK-23", category: "TWK", topic: "Empat Konsensus", needsReview: false,
+        question: "Distribusi program kesehatan gratis dengan prioritas tenaga garda depan dan lansia mencerminkan...",
+        options: {
+          A: "Keadilan proporsional (Sila 5)",
+          B: "Kewajiban ritual (Sila 1)",
+          C: "Prosedur parlemen (Sila 4)",
+          D: "Seremoni persatuan (Sila 3)",
+          E: "Pengecualian hukum (Sila 2)"
+        },
+        answer: "A",
+        explanation: "Prioritas berbasis kerentanan dan kebutuhan esensial merepresentasikan keadilan proporsional."
+      },
+      {
+        id: "TO1-TWK-24", category: "TWK", topic: "Integritas", needsReview: false,
+        question: "Menghadapi disinformasi kesehatan di ruang publik, sikap warga negara yang proporsional adalah...",
+        options: {
+          A: "Menolak seluruh rujukan ilmiah",
+          B: "Mengandalkan satu sumber tanpa verifikasi",
+          C: "Memadukan verifikasi berbasis bukti dengan etika dan nilai spiritual",
+          D: "Menjauhi kelompok terdampak",
+          E: "Menyebarkan ulang rumor untuk menguji reaksi"
+        },
+        answer: "C",
+        explanation: "Ketepatan informasi dan empati kemanusiaan menjaga kualitas ruang publik."
+      },
+      {
+        id: "TO1-TWK-25", category: "TWK", topic: "Pemahaman Bacaan", needsReview: true, passage: PASSAGE_SUMMARY_IKLIM,
+        question: "Dalam wacana proyeksi iklim, pemicu utama eskalasi risiko bencana jangka panjang dikaitkan dengan...",
+        options: { A: "Peningkatan suhu global", B: "Perubahan kalender", C: "Pemasangan tanggul", D: "Pemekaran wilayah", E: "Pengurangan arsip" },
+        answer: "A",
+        explanation: "Kenaikan suhu bumi mendorong dampak lanjutan seperti pencairan es dan kenaikan muka laut."
+      },
+      {
+        id: "TO1-TWK-26", category: "TWK", topic: "Pemahaman Bacaan", needsReview: true, passage: PASSAGE_SUMMARY_IKLIM,
+        question: "Berdasarkan ringkasan wacana, berapa jumlah negara Asia yang disorot sebagai kelompok rentan utama?",
+        options: { A: "4", B: "5", C: "6", D: "7", E: "8" },
+        answer: "C",
+        explanation: "Ringkasan wacana mencatat enam negara Asia dengan paparan pesisir yang signifikan."
+      },
+      {
+        id: "TO1-TWK-27", category: "TWK", topic: "Pemahaman Bacaan", needsReview: false, passage: PASSAGE_SUMMARY_IKLIM,
+        question: "Langkah mitigasi fisik jangka pendek di pesisir utara Jakarta yang disebut dalam ringkasan adalah...",
+        options: { A: "Relokasi total", B: "Pembangunan tanggul laut", C: "Penghapusan pajak", D: "Penutupan pelabuhan", E: "Penghentian sensus" },
+        answer: "B",
+        explanation: "Infrastruktur tanggul dipakai sebagai penahan jangka pendek sambil membenahi akar masalah."
+      },
+      {
+        id: "TO1-TWK-28", category: "TWK", topic: "Pemahaman Bacaan", needsReview: false, passage: PASSAGE_SUMMARY_IKLIM,
+        question: "Faktor lokal yang mempercepat penurunan muka tanah di wilayah perkotaan padat adalah...",
+        options: { A: "Curah hujan rendah", B: "Pengambilan air tanah berlebih", C: "Angin muson", D: "Pasang surut harian", E: "Penghijauan kota" },
+        answer: "B",
+        explanation: "Eksploitasi akuifer air tanah mempercepat konsolidasi/penurunan lapisan tanah."
+      },
+      {
+        id: "TO1-TWK-29", category: "TWK", topic: "Pemahaman Bacaan", needsReview: false, passage: PASSAGE_SUMMARY_IKLIM,
+        question: "Strategi paling menyeluruh untuk menekan dampak permanen perubahan iklim adalah...",
+        options: { A: "Menambah emisi", B: "Mengabaikan target", C: "Menurunkan emisi karbon global", D: "Memindahkan arsip", E: "Membatasi riset" },
+        answer: "C",
+        explanation: "Pengurangan emisi di sumbernya menjadi kunci pengendalian jangka panjang."
+      },
+
+      {
+        id: "BASE-TIU-01", category: "TIU", topic: "Verbal — Silogisme", needsReview: false,
+        question: "Semua peserta lulus administrasi mengikuti tes CAT. Sebagian peserta tes CAT membawa kartu identitas cadangan. Simpulan yang tepat adalah...",
+        options: {
+          A: "Semua peserta lulus administrasi membawa kartu cadangan",
+          B: "Tidak ada peserta tes CAT yang membawa kartu cadangan",
+          C: "Hubungan pasti antara seluruh peserta lulus administrasi dan kartu cadangan tidak dapat dipastikan",
+          D: "Seluruh pembawa kartu cadangan pasti lulus administrasi",
+          E: "Tidak ada peserta yang mengikuti tes CAT"
+        },
+        answer: "C",
+        explanation: "Premis kedua hanya menyatakan sebagian, sehingga tidak bisa ditarik kepastian untuk seluruh himpunan."
+      },
+      {
+        id: "BASE-TIU-02", category: "TIU", topic: "Verbal — Induktif", needsReview: false,
+        question: "Setelah sistem antrean digital diterapkan di beberapa unit layanan, rata-rata waktu tunggu turun. Kesimpulan paling terukur adalah...",
+        options: {
+          A: "Semua unit di seluruh negara pasti nol antrean",
+          B: "Penerapan sistem digital berkaitan dengan penurunan waktu tunggu pada unit tersebut",
+          C: "Jumlah petugas otomatis berlipat ganda",
+          D: "Layanan tatap muka dihapuskan",
+          E: "Waktu tunggu akan terus negatif"
+        },
+        answer: "B",
+        explanation: "Generalisasi harus tetap berada dalam batas cakupan observasi."
+      },
+      {
+        id: "BASE-TIU-03", category: "TIU", topic: "Verbal — Analitis", needsReview: false,
+        question: "Lima berkas (A, B, C, D, E) disusun berderet. D di posisi 1, E di posisi 5, A tepat sebelum B, dan C tidak di ujung. Siapa di posisi 3?",
+        options: { A: "A", B: "B", C: "C", D: "D", E: "E" },
+        answer: "A",
+        explanation: "Susunannya D - C - A - B - E, sehingga posisi ke-3 adalah A."
+      },
+      {
+        id: "BASE-TIU-04", category: "TIU", topic: "Numerik — Berhitung", needsReview: false,
+        question: "Nilai dari (3/4 × 240) + (25% × 160) − 45 adalah...",
+        options: { A: "165", B: "170", C: "175", D: "180", E: "185" },
+        answer: "C",
+        explanation: "180 + 40 − 45 = 175."
+      },
+      {
+        id: "BASE-TIU-05", category: "TIU", topic: "Numerik — Deret", needsReview: false,
+        question: "Suku berikutnya dari deret 3, 6, 12, 21, 33, ... adalah...",
+        options: { A: "45", B: "46", C: "48", D: "50", E: "52" },
+        answer: "C",
+        explanation: "Selisih bertambah 3 tiap langkah (+3, +6, +9, +12, +15) → 48."
+      },
+      {
+        id: "BASE-TIU-06", category: "TIU", topic: "Numerik — Kuantitatif", needsReview: false,
+        question: "Jika x = 15% dari 400 dan y = 2/5 dari 150, maka...",
+        options: { A: "x > y", B: "x < y", C: "x = y", D: "x = 2y", E: "Tidak dapat ditentukan" },
+        answer: "C",
+        explanation: "x = 60 dan y = 60."
+      },
+      {
+        id: "BASE-TIU-07", category: "TIU", topic: "Figural — Serial", needsReview: false,
+        question: "Arah panah berputar 90° searah jarum jam tiap kotak. Kotak ke-4 menghadap ke...",
+        svg: `<svg width="280" height="68" viewBox="0 0 280 68" xmlns="http://www.w3.org/2000/svg">
+          <rect x="4" y="8" width="52" height="52" rx="6" fill="#1e293b" stroke="#64748b"/>
+          <path d="M30 46 V22 M30 22 L22 30 M30 22 L38 30" stroke="#38bdf8" stroke-width="3" fill="none" stroke-linecap="round"/>
+          <rect x="74" y="8" width="52" height="52" rx="6" fill="#1e293b" stroke="#64748b"/>
+          <path d="M88 34 H112 M112 34 L104 26 M112 34 L104 42" stroke="#38bdf8" stroke-width="3" fill="none" stroke-linecap="round"/>
+          <rect x="144" y="8" width="52" height="52" rx="6" fill="#1e293b" stroke="#64748b"/>
+          <path d="M170 22 V46 M170 46 L162 38 M170 46 L178 38" stroke="#38bdf8" stroke-width="3" fill="none" stroke-linecap="round"/>
+          <rect x="214" y="8" width="52" height="52" rx="6" fill="#0f172a" stroke="#38bdf8" stroke-dasharray="4 4"/>
+          <text x="240" y="40" text-anchor="middle" fill="#94a3b8" font-size="20">?</text>
+        </svg>`,
+        options: { A: "Atas", B: "Kanan", C: "Bawah", D: "Kiri", E: "Serong kanan atas" },
+        answer: "D",
+        explanation: "Atas → Kanan → Bawah → Kiri."
+      },
+
+      {
+        id: "BASE-TKP-01", category: "TKP", topic: "Pelayanan Publik", needsReview: false,
+        question: "Saat loket padat, warga lansia kesulitan mengisi formulir daring. Sikap Anda...",
+        options: {
+          A: "Meminta ia membaca poster lalu kembali",
+          B: "Menyuruh pulang meminta bantuan keluarga",
+          C: "Membantu memandu langkah pengisian secara jelas dan tertib",
+          D: "Menolak karena bukan tugas teknis",
+          E: "Menunda hingga jam istirahat berakhir"
+        },
+        scores: { A: 2, B: 3, C: 5, D: 1, E: 4 },
+        explanation: "Aksesibilitas dan empati dalam pelayanan publik mendukung penyelesaian cepat."
+      },
+      {
+        id: "BASE-TKP-02", category: "TKP", topic: "Jejaring Kerja", needsReview: false,
+        question: "Data lintas unit terlambat masuk menjelang tenggat laporan. Langkah paling tepat...",
+        options: {
+          A: "Pasif menunggu balasan",
+          B: "Menghubungi PIC secara sopan dan menawarkan koordinasi singkat",
+          C: "Mengadukan ke pimpinan tanpa konfirmasi awal",
+          D: "Mengisi angka perkiraan sendiri",
+          E: "Mengabaikan tenggat"
+        },
+        scores: { A: 2, B: 5, C: 3, D: 1, E: 4 },
+        explanation: "Koordinasi langsung yang etis mempercepat sinkronisasi data."
+      },
+      {
+        id: "BASE-TKP-03", category: "TKP", topic: "Sosial Budaya", needsReview: false,
+        question: "Ditugaskan di daerah dengan dialek dan kebiasaan berbeda, Anda sebaiknya...",
+        options: {
+          A: "Mempertahankan pola lama tanpa kompromi",
+          B: "Mempelajari norma lokal sambil menjaga standar kerja",
+          C: "Membatasi diri hanya pada rekan sedaerah",
+          D: "Mengkritik adat setempat",
+          E: "Menghindari interaksi sosial"
+        },
+        scores: { A: 2, B: 5, C: 3, D: 1, E: 4 },
+        explanation: "Adaptasi kultural memperkuat kerja sama di lingkungan heterogen."
+      },
+      {
+        id: "BASE-TKP-04", category: "TKP", topic: "Adaptasi TIK", needsReview: false,
+        question: "Instansi mengganti buku register ke aplikasi arsip baru. Respon Anda...",
+        options: {
+          A: "Tetap memakai buku manual",
+          B: "Memprotes perubahan secara terbuka",
+          C: "Mempelajari alur aplikasi dan menerapkannya bertahap",
+          D: "Menyerahkan seluruh input ke rekan lain",
+          E: "Memakai aplikasi hanya saat inspeksi"
+        },
+        scores: { A: 2, B: 1, C: 5, D: 3, E: 4 },
+        explanation: "Adopsi teknologi bertahap menjaga kesinambungan layanan."
+      },
+      {
+        id: "BASE-TKP-05", category: "TKP", topic: "Profesionalisme", needsReview: false,
+        question: "Anda menyadari kekeliruan kecil pada rekap yang sudah diserahkan. Tindakan Anda...",
+        options: {
+          A: "Membiarkan karena selisih kecil",
+          B: "Melapor jujur disertai revisi terverifikasi",
+          C: "Mengubah diam-diam tanpa catatan",
+          D: "Menyalahkan template tim",
+          E: "Menunggu hasil audit"
+        },
+        scores: { A: 1, B: 5, C: 3, D: 2, E: 4 },
+        explanation: "Akuntabilitas menuntut koreksi terbuka dan terdokumentasi."
+      },
+      {
+        id: "BASE-TKP-06", category: "TKP", topic: "Anti Radikalisme", needsReview: false,
+        question: "Di grup kerja muncul ajakan menyebarkan konten provokatif bermuatan kebencian. Sikap Anda...",
+        options: {
+          A: "Ikut meneruskan agar tidak canggung",
+          B: "Membalas dengan serangan serupa",
+          C: "Menolak menyebarkan, mengingatkan etika secara tenang, dan melapor jika berlanjut",
+          D: "Keluar tanpa keterangan dan memblokir semua anggota",
+          E: "Menyimpan untuk disebar ke grup lain"
+        },
+        scores: { A: 1, B: 2, C: 5, D: 4, E: 3 },
+        explanation: "Menjaga ketertiban ruang komunikasi dan menolak provokasi."
+      }
+    ];
+
     const STORAGE_HISTORY_KEY = "belajar_skd_history_v5";
     const letters = ["A", "B", "C", "D", "E"];
-    let cmsQuestions = [];
+    const $ = (id) => document.getElementById(id);
 
     let state = {
-      sessionQuestions: [], answers: {}, checkedPractice: {}, currentIndex: 0,
-      mode: "exam", category: "ALL", track: "umum", secondsLeft: 6000,
-      sessionStartedAt: 0, timerId: null, cooldownId: null, fontSize: 16
+      sessionQuestions: [],
+      answers: {},
+      checkedPractice: {},
+      currentIndex: 0,
+      mode: "exam",
+      category: "ALL",
+      track: "umum",
+      secondsLeft: 6000,
+      sessionStartedAt: 0,
+      timerId: null,
+      cooldownId: null,
+      fontSize: 16
     };
 
-    const $ = (id) => document.getElementById(id);
-    const randInt = (min, max) => Math.floor(Math.random() * (max - min + 1)) + min;
-
+    function randInt(min, max) { return Math.floor(Math.random() * (max - min + 1)) + min; }
     function shufflePure(arr) {
       const copy = [...arr];
       for (let i = copy.length - 1; i > 0; i--) {
@@ -408,16 +679,15 @@
       while (set.size < 5 && guard < 100) {
         guard++;
         const delta = stepPool[randInt(0, stepPool.length - 1)] * (Math.random() < 0.5 ? -1 : 1);
-        const candidate = correctVal + delta;
-        if (candidate > 0) set.add(candidate);
+        if (correctVal + delta > 0) set.add(correctVal + delta);
       }
       const vals = shufflePure(Array.from(set));
       const options = {};
       let answer = "A";
       vals.forEach((v, i) => {
-        const key = letters[i];
-        options[key] = String(v);
-        if (v === correctVal) answer = key;
+        const k = letters[i];
+        options[k] = String(v);
+        if (v === correctVal) answer = k;
       });
       return { options, answer };
     }
@@ -434,11 +704,9 @@
           const ans = (pct / 100) * base + mult * extra;
           const { options, answer } = makeNumericOptions(ans, [5, 10, 12, 15, 20]);
           out.push({
-            id: `GEN-TIU-HIT-${i}-${Date.now()}`, category: "TIU", topic: "Numerik — Berhitung",
-            isGenerated: true, needsReview: false,
+            id: `GEN-HIT-${i}-${Date.now()}`, category: "TIU", topic: "Numerik — Berhitung", isGenerated: true,
             question: `Hasil dari (${pct}% × ${base}) + (${mult} × ${extra}) adalah...`,
-            options, answer,
-            explanation: `${pct}% × ${base} = ${(pct / 100) * base}, lalu ${mult} × ${extra} = ${mult * extra}. Jumlahnya = ${ans}.`
+            options, answer, explanation: `(${pct}% × ${base}) + (${mult} × ${extra}) = ${ans}.`
           });
         } else if (kind === 1) {
           const start = randInt(2, 15), d0 = randInt(2, 6), inc = randInt(1, 4);
@@ -448,130 +716,130 @@
           const ans = seq[seq.length - 1] + d;
           const { options, answer } = makeNumericOptions(ans, [1, 2, 3, 4, 5, 6]);
           out.push({
-            id: `GEN-TIU-DER-${i}-${Date.now()}`, category: "TIU", topic: "Numerik — Deret Angka",
-            isGenerated: true, needsReview: false,
-            question: `Tentukan bilangan berikutnya dari deret: ${seq.join(", ")}, ...`,
-            options, answer,
-            explanation: `Selisih awal +${d0} dan bertambah +${inc} tiap langkah, sehingga berikutnya +${d}: ${seq[seq.length - 1]} + ${d} = ${ans}.`
+            id: `GEN-DER-${i}-${Date.now()}`, category: "TIU", topic: "Numerik — Deret", isGenerated: true,
+            question: `Suku berikutnya dari deret ${seq.join(", ")}, ... adalah...`,
+            options, answer, explanation: `Selisih naik +${inc} tiap langkah; berikutnya +${d} → ${ans}.`
           });
         } else {
           const px = [10, 20, 25, 40, 50][randInt(0, 4)];
           const bx = randInt(2, 10) * 40;
           const x = (px / 100) * bx;
-          const yOffset = [-20, -10, 0, 10, 20][randInt(0, 4)];
-          const y = Math.max(10, x + yOffset);
+          const y = Math.max(10, x + [-20, -10, 0, 10, 20][randInt(0, 4)]);
           const by = y * 2;
-          let answer = "C", expl = `x = ${x} dan y = ${y}, sehingga x = y.`;
-          if (x > y) { answer = "A"; expl = `x = ${x} dan y = ${y}, sehingga x > y.`; }
-          if (x < y) { answer = "B"; expl = `x = ${x} dan y = ${y}, sehingga x < y.`; }
+          const answer = x > y ? "A" : x < y ? "B" : "C";
           out.push({
-            id: `GEN-TIU-PER-${i}-${Date.now()}`, category: "TIU", topic: "Numerik — Perbandingan Kuantitatif",
-            isGenerated: true, needsReview: false,
-            question: `Jika x = ${px}% dari ${bx} dan y = 1/2 dari ${by}, maka hubungan yang benar adalah...`,
+            id: `GEN-PER-${i}-${Date.now()}`, category: "TIU", topic: "Numerik — Kuantitatif", isGenerated: true,
+            question: `Jika x = ${px}% dari ${bx} dan y = 1/2 dari ${by}, maka...`,
             options: { A: "x > y", B: "x < y", C: "x = y", D: "x = 2y", E: "Tidak dapat ditentukan" },
-            answer, explanation: expl
+            answer, explanation: `x = ${x} dan y = ${y}.`
           });
         }
       }
       return out;
     }
 
-    async function loadCmsBank() {
-      try {
-        const res = await fetch(CMS_DATA_URL, { cache: "no-store" });
-        if (!res.ok) throw new Error(`HTTP ${res.status}`);
-        const data = await res.json();
-        const items = Array.isArray(data) ? data : (Array.isArray(data.soal) ? data.soal : []);
-        const map = new Map();
-        for (const q of items) { if (q && q.id) map.set(q.id, { ...q, fromCms: true }); }
-        cmsQuestions = Array.from(map.values());
-      } catch (_) { cmsQuestions = []; }
-      renderBankInfo();
+    function getUniqueBank() {
+      const map = new Map();
+      for (const q of BASE_QUESTIONS) if (q && q.id) map.set(q.id, q);
+      return Array.from(map.values());
+    }
+
+    function formatTime(sec) {
+      const m = Math.floor(sec / 60).toString().padStart(2, "0");
+      const s = (sec % 60).toString().padStart(2, "0");
+      return `${m}:${s}`;
     }
 
     function renderBankInfo() {
-      const twk = cmsQuestions.filter((q) => q.category === "TWK").length;
-      const tiu = cmsQuestions.filter((q) => q.category === "TIU").length;
-      const tkp = cmsQuestions.filter((q) => q.category === "TKP").length;
-      $("bankInfo").textContent = cmsQuestions.length === 0
-        ? "Bank JSON/CMS: 0 soal (siap diisi via Decap CMS). Gunakan generator TIU otomatis."
-        : `Bank JSON/CMS: ${cmsQuestions.length} soal (${twk} TWK, ${tiu} TIU, ${tkp} TKP)`;
+      const bank = getUniqueBank();
+      const twk = bank.filter((q) => q.category === "TWK").length;
+      const tiu = bank.filter((q) => q.category === "TIU").length;
+      const tkp = bank.filter((q) => q.category === "TKP").length;
+      $("bankInfo").textContent = `Bank statis: ${bank.length} soal (${twk} TWK, ${tiu} TIU, ${tkp} TKP)`;
     }
-
-    function renderVisual(container, q) {
-      container.innerHTML = "";
-      if (q.visual && typeof q.visual === "object") {
-        const { tipe, deskripsi, header, baris, kode, src } = q.visual;
-        if (tipe === "tabel" && Array.isArray(header) && Array.isArray(baris)) {
-          const table = document.createElement("table");
-          if (deskripsi) table.setAttribute("aria-label", deskripsi);
-          const thead = document.createElement("thead");
-          const trHead = document.createElement("tr");
-          header.forEach((h) => { const th = document.createElement("th"); th.textContent = h; trHead.appendChild(th); });
-          thead.appendChild(trHead);
-          table.appendChild(thead);
-          const tbody = document.createElement("tbody");
-          baris.forEach((row) => {
-            const tr = document.createElement("tr");
-            row.forEach((cell) => { const td = document.createElement("td"); td.textContent = cell; tr.appendChild(td); });
-            tbody.appendChild(tr);
-          });
-          table.appendChild(tbody);
-          container.appendChild(table);
-          if (deskripsi) { const cap = document.createElement("div"); cap.className = "visual-caption"; cap.textContent = `Deskripsi: ${deskripsi}`; container.appendChild(cap); }
-          container.classList.remove("hidden");
-          return;
-        }
-        if (tipe === "svg" && kode) {
-          container.innerHTML = kode;
-          if (deskripsi) { const cap = document.createElement("div"); cap.className = "visual-caption"; cap.textContent = `Deskripsi SVG: ${deskripsi}`; container.appendChild(cap); }
-          container.classList.remove("hidden");
-          return;
-        }
-        if (tipe === "gambar" && src) {
-          const img = document.createElement("img");
-          img.src = src; img.alt = deskripsi || "Gambar soal"; img.style.maxWidth = "100%"; img.style.height = "auto";
-          container.appendChild(img);
-          container.classList.remove("hidden");
-          return;
-        }
-      }
-      if (q.svg) { container.innerHTML = q.svg; container.classList.remove("hidden"); return; }
-      container.classList.add("hidden");
-    }
-
-    const formatTime = (sec) => `${Math.floor(sec / 60).toString().padStart(2, "0")}:${(sec % 60).toString().padStart(2, "0")}`;
 
     function renderHistory() {
       const list = JSON.parse(localStorage.getItem(STORAGE_HISTORY_KEY) || "[]");
-      const el = $("historyList");
-      if (!list.length) { el.textContent = "Belum ada riwayat."; return; }
-      el.innerHTML = list.slice(0, 6).map((item) => item.category === "ALL"
-        ? `<div style="padding:0.35rem 0;border-bottom:1px solid var(--border);"><strong>${item.date}</strong> · ${item.mode === "exam" ? "Ujian" : "Latihan"} (ALL) · Total: <strong>${item.total}</strong> (TWK ${item.twk}, TIU ${item.tiu}, TKP ${item.tkp})</div>`
-        : `<div style="padding:0.35rem 0;border-bottom:1px solid var(--border);"><strong>${item.date}</strong> · ${item.mode === "exam" ? "Ujian" : "Latihan"} (${item.category}) · Skor: <strong>${item.catScore}/${item.catMax}</strong></div>`
+      if (!list.length) { $("historyList").textContent = "Belum ada riwayat."; return; }
+      $("historyList").innerHTML = list.slice(0, 6).map((item) =>
+        item.category === "ALL"
+          ? `<div style="padding:0.35rem 0;border-bottom:1px solid var(--border);"><strong>${item.date}</strong> · ${item.mode} (ALL) · Total: <strong>${item.total}</strong></div>`
+          : `<div style="padding:0.35rem 0;border-bottom:1px solid var(--border);"><strong>${item.date}</strong> · ${item.mode} (${item.category}) · Skor: <strong>${item.catScore}/${item.catMax}</strong></div>`
       ).join("");
     }
 
+    function stopTimer() { if (state.timerId) { clearInterval(state.timerId); state.timerId = null; } }
+    function clearCooldown() { if (state.cooldownId) { clearInterval(state.cooldownId); state.cooldownId = null; } }
+
+    function closeFinishGuard() {
+      clearCooldown();
+      $("confirmFinishModal").classList.add("hidden");
+      document.body.classList.remove("modal-open");
+    }
+
+    function openFinishGuard() {
+      clearCooldown();
+      const total = state.sessionQuestions.length;
+      const answered = state.sessionQuestions.filter((q) => Boolean(state.answers[q.id])).length;
+      const unanswered = total - answered;
+      const elapsedSec = Math.floor((Date.now() - state.sessionStartedAt) / 1000);
+      const labelMode = state.mode === "exam" ? "ujian" : "latihan";
+
+      $("confirmFinishBody").textContent = elapsedSec < 5
+        ? `Sesi ${labelMode} baru berjalan ${elapsedSec} detik (${unanswered} soal kosong). Yakin akhiri?`
+        : unanswered > 0
+          ? `Masih ada ${unanswered} dari ${total} soal belum dijawab. Yakin mengakhiri ${labelMode}?`
+          : `Semua ${total} soal terjawab. Yakin mengakhiri ${labelMode}?`;
+
+      const unlockAt = Date.now() + 1500;
+      const confirmBtn = $("confirmFinishBtn");
+      confirmBtn.disabled = true;
+      confirmBtn.textContent = "Tunggu 2d...";
+      $("confirmFinishModal").classList.remove("hidden");
+      document.body.classList.add("modal-open");
+      $("cancelFinishBtn").focus();
+
+      state.cooldownId = setInterval(() => {
+        const sisa = Math.ceil((unlockAt - Date.now()) / 1000);
+        if (sisa <= 0) { clearCooldown(); confirmBtn.disabled = false; confirmBtn.textContent = "Ya, Selesaikan"; }
+        else confirmBtn.textContent = `Tunggu ${sisa}d...`;
+      }, 200);
+    }
+
     function startSession() {
-      const mode = $("modeSelect").value, category = $("categorySelect").value, track = $("trackSelect").value;
-      const durationMin = Number($("durationSelect").value), doShuffleOptions = $("shuffleOptionsCheck").checked;
+      const mode = $("modeSelect").value;
+      const category = $("categorySelect").value;
+      const track = $("trackSelect").value;
+      const durationMin = Number($("durationSelect").value);
+      const doShuffleOptions = $("shuffleOptionsCheck").checked;
       const genCount = Number($("genTiuCount").value);
 
-      let pool = [...cmsQuestions];
-      if ((category === "ALL" || category === "TIU") && genCount > 0) pool = [...pool, ...generateDynamicTiuQuestions(genCount)];
+      let pool = getUniqueBank();
+      if ((category === "ALL" || category === "TIU") && genCount > 0) {
+        pool = [...pool, ...generateDynamicTiuQuestions(genCount)];
+      }
       if (category !== "ALL") pool = pool.filter((q) => q.category === category);
-      if (!pool.length) { alert("Tidak ada soal tersedia. Tambah via Decap CMS (/admin/) atau aktifkan generator TIU."); return; }
 
       const selected = shufflePure(pool).map((q) => {
-        if (!doShuffleOptions || q.category === "TKP" || !q.options) return { ...q };
-        const oldKeys = shufflePure(Object.keys(q.options)), nextOptions = {};
+        if (!doShuffleOptions || q.category === "TKP") return { ...q };
+        const oldKeys = shufflePure(Object.keys(q.options));
+        const nextOptions = {};
         let nextAnswer = q.answer;
-        oldKeys.forEach((oldKey, idx) => { const newKey = letters[idx]; nextOptions[newKey] = q.options[oldKey]; if (oldKey === q.answer) nextAnswer = newKey; });
+        oldKeys.forEach((oldKey, idx) => {
+          const newKey = letters[idx];
+          nextOptions[newKey] = q.options[oldKey];
+          if (oldKey === q.answer) nextAnswer = newKey;
+        });
         return { ...q, options: nextOptions, answer: nextAnswer };
       });
 
-      state = { ...state, sessionQuestions: selected, answers: {}, checkedPractice: {}, currentIndex: 0, mode, category, track, secondsLeft: durationMin * 60, sessionStartedAt: Date.now() };
-      stopTimer(); closeFinishGuard();
+      state = {
+        ...state, sessionQuestions: selected, answers: {}, checkedPractice: {},
+        currentIndex: 0, mode, category, track, secondsLeft: durationMin * 60, sessionStartedAt: Date.now()
+      };
+
+      stopTimer();
+      closeFinishGuard();
 
       if (mode === "exam") {
         $("timerDisplay").classList.remove("hidden");
@@ -579,46 +847,50 @@
         state.timerId = setInterval(() => {
           state.secondsLeft -= 1;
           $("timerDisplay").textContent = formatTime(Math.max(0, state.secondsLeft));
-          if (state.secondsLeft <= 0) { stopTimer(); finishSession(); }
+          if (state.secondsLeft <= 0) finishSession();
         }, 1000);
-      } else { $("timerDisplay").classList.add("hidden"); }
+      } else {
+        $("timerDisplay").classList.add("hidden");
+      }
 
-      $("homeView").classList.add("hidden"); $("resultView").classList.add("hidden");
-      $("examView").classList.remove("hidden"); $("backHomeBtn").classList.remove("hidden");
-      renderQuestion(); renderNav();
+      $("homeView").classList.add("hidden");
+      $("resultView").classList.add("hidden");
+      $("examView").classList.remove("hidden");
+      $("backHomeBtn").classList.remove("hidden");
+      renderQuestion();
+      renderNav();
     }
-
-    function stopTimer() { if (state.timerId) { clearInterval(state.timerId); state.timerId = null; } }
-    function clearCooldown() { if (state.cooldownId) { clearInterval(state.cooldownId); state.cooldownId = null; } }
 
     function renderQuestion() {
       const q = state.sessionQuestions[state.currentIndex];
       if (!q) return;
+
       $("qCategory").textContent = q.category;
-      $("qTopic").textContent = q.topic || "Umum";
+      $("qTopic").textContent = q.topic;
       $("qGen").classList.toggle("hidden", !q.isGenerated);
-      $("qCms").classList.toggle("hidden", !q.fromCms);
       $("qReview").classList.toggle("hidden", !q.needsReview);
       $("qCounter").textContent = `Soal ${state.currentIndex + 1} / ${state.sessionQuestions.length}`;
       $("qText").textContent = q.question;
 
-      const drawer = $("qPassageDrawer"), content = $("qPassageContent");
-      if (q.passage) { content.textContent = q.passage; drawer.open = false; drawer.classList.remove("hidden"); }
-      else { content.textContent = ""; drawer.open = false; drawer.classList.add("hidden"); }
+      const drawer = $("qPassageDrawer");
+      if (q.passage) { $("qPassageContent").textContent = q.passage; drawer.open = false; drawer.classList.remove("hidden"); }
+      else { $("qPassageContent").textContent = ""; drawer.open = false; drawer.classList.add("hidden"); }
 
-      renderVisual($("qVisual"), q);
+      if (q.svg) { $("qSvg").innerHTML = q.svg; $("qSvg").classList.remove("hidden"); }
+      else { $("qSvg").innerHTML = ""; $("qSvg").classList.add("hidden"); }
 
       const selectedKey = state.answers[q.id];
       const isChecked = state.mode === "practice" && state.checkedPractice[q.id];
       const container = $("optionsContainer");
       container.innerHTML = "";
-      Object.entries(q.options || {}).forEach(([key, text]) => {
+
+      Object.entries(q.options).forEach(([key, text]) => {
         const btn = document.createElement("button");
         btn.className = "option-btn";
         if (selectedKey === key) btn.classList.add("selected");
         if (isChecked) {
           if (q.category === "TKP") {
-            const pts = (q.scores && q.scores[key]) || 0;
+            const pts = q.scores[key];
             btn.textContent = `${key}. ${text}  [Skor: ${pts}]`;
             if (pts === 5) btn.classList.add("correct");
           } else {
@@ -626,7 +898,9 @@
             if (key === q.answer) btn.classList.add("correct");
             else if (selectedKey === key) btn.classList.add("wrong");
           }
-        } else { btn.textContent = `${key}. ${text}`; }
+        } else {
+          btn.textContent = `${key}. ${text}`;
+        }
         btn.onclick = () => { state.answers[q.id] = key; renderQuestion(); renderNav(); };
         container.appendChild(btn);
       });
@@ -635,8 +909,8 @@
       const exp = $("practiceExplanation");
       if (isChecked) {
         exp.classList.remove("hidden");
-        exp.innerHTML = q.category === "TKP" ? `<strong>Pembahasan:</strong> ${q.explanation || "-"}` : `<strong>Kunci: ${q.answer}</strong><br/>${q.explanation || "-"}`;
-      } else { exp.classList.add("hidden"); }
+        exp.innerHTML = q.category === "TKP" ? `<strong>Pembahasan:</strong> ${q.explanation}` : `<strong>Kunci: ${q.answer}</strong><br/>${q.explanation}`;
+      } else exp.classList.add("hidden");
     }
 
     function renderNav() {
@@ -645,7 +919,8 @@
       let answeredCount = 0;
       state.sessionQuestions.forEach((q, idx) => {
         const btn = document.createElement("button");
-        btn.className = "nav-num"; btn.textContent = idx + 1;
+        btn.className = "nav-num";
+        btn.textContent = idx + 1;
         if (state.answers[q.id]) { btn.classList.add("answered"); answeredCount += 1; }
         if (idx === state.currentIndex) btn.classList.add("current");
         btn.onclick = () => { state.currentIndex = idx; renderQuestion(); renderNav(); };
@@ -654,68 +929,82 @@
       $("answeredCount").textContent = `${answeredCount}/${state.sessionQuestions.length}`;
     }
 
-    function openFinishGuard() {
-      clearCooldown();
-      const total = state.sessionQuestions.length;
-      const answered = state.sessionQuestions.filter((q) => Boolean(state.answers[q.id])).length;
-      const unanswered = total - answered;
-      $("confirmFinishBody").textContent = unanswered > 0
-        ? `Masih ada ${unanswered} dari ${total} soal yang belum dijawab. Yakin ingin mengakhiri dan menghitung nilai?`
-        : `Semua ${total} soal sudah terjawab. Yakin ingin mengakhiri sekarang?`;
-      const unlockAt = Date.now() + 1500, confirmBtn = $("confirmFinishBtn");
-      confirmBtn.disabled = true; confirmBtn.textContent = "Tunggu 2d...";
-      $("confirmFinishModal").classList.remove("hidden"); document.body.classList.add("modal-open");
-      state.cooldownId = setInterval(() => {
-        const sisa = Math.ceil((unlockAt - Date.now()) / 1000);
-        if (sisa <= 0) { clearCooldown(); confirmBtn.disabled = false; confirmBtn.textContent = "Ya, Selesaikan"; }
-        else { confirmBtn.textContent = `Tunggu ${sisa}d...`; }
-      }, 200);
-    }
-
-    function closeFinishGuard() { clearCooldown(); $("confirmFinishModal").classList.add("hidden"); document.body.classList.remove("modal-open"); }
-
     function finishSession() {
-      stopTimer(); closeFinishGuard();
+      stopTimer();
+      closeFinishGuard();
       let twk = 0, tiu = 0, tkp = 0, correctCount = 0, wrongCount = 0, emptyCount = 0;
       const reviewItems = [];
+
       state.sessionQuestions.forEach((q, idx) => {
         const userAns = state.answers[q.id] || null;
         let gained = 0;
         if (!userAns) emptyCount++;
         else if (q.category === "TWK") { gained = userAns === q.answer ? 5 : 0; twk += gained; gained === 5 ? correctCount++ : wrongCount++; }
         else if (q.category === "TIU") { gained = userAns === q.answer ? 5 : 0; tiu += gained; gained === 5 ? correctCount++ : wrongCount++; }
-        else if (q.category === "TKP") { gained = (q.scores && q.scores[userAns]) || 0; tkp += gained; }
+        else { gained = q.scores[userAns] || 0; tkp += gained; }
         reviewItems.push({ idx: idx + 1, q, userAns, gained });
       });
 
-      const total = twk + tiu + tkp, maxSingle = state.sessionQuestions.length * 5;
+      const total = twk + tiu + tkp;
+      const maxSingle = state.sessionQuestions.length * 5;
+      const isSingleTopic = state.category !== "ALL";
+      const catScore = state.category === "TWK" ? twk : state.category === "TIU" ? tiu : tkp;
+      const pct = maxSingle > 0 ? Math.round((catScore / maxSingle) * 100) : 0;
+
       const history = JSON.parse(localStorage.getItem(STORAGE_HISTORY_KEY) || "[]");
-      history.unshift({ date: new Date().toLocaleString("id-ID"), mode: state.mode, category: state.category, twk, tiu, tkp, total, catScore: state.category === "TWK" ? twk : state.category === "TIU" ? tiu : tkp, catMax: maxSingle });
+      history.unshift({ date: new Date().toLocaleString("id-ID"), mode: state.mode, category: state.category, twk, tiu, tkp, total, catScore, catMax: maxSingle });
       localStorage.setItem(STORAGE_HISTORY_KEY, JSON.stringify(history.slice(0, 20)));
 
-      $("examView").classList.add("hidden"); $("timerDisplay").classList.add("hidden"); $("resultView").classList.remove("hidden");
-      if (state.category !== "ALL") {
-        const catScore = state.category === "TWK" ? twk : state.category === "TIU" ? tiu : tkp;
-        $("passStatus").innerHTML = `<p><strong>Evaluasi Fokus: ${state.category}</strong></p>`;
-        $("scoreSummary").innerHTML = `<div class="stat"><div class="label">Skor</div><div class="value">${catScore} / ${maxSingle}</div></div><div class="stat"><div class="label">Terjawab</div><div class="value">${state.sessionQuestions.length - emptyCount} / ${state.sessionQuestions.length}</div></div>`;
+      $("examView").classList.add("hidden");
+      $("timerDisplay").classList.add("hidden");
+      $("resultView").classList.remove("hidden");
+
+      if (isSingleTopic) {
+        $("passStatus").innerHTML = `<p><strong>Evaluasi Fokus: ${state.category}</strong></p><p class="muted">Skor kategori ${state.category} saja.</p>`;
+        $("scoreSummary").innerHTML = `
+          <div class="stat"><div class="label">Skor ${state.category}</div><div class="value">${catScore} / ${maxSingle}</div></div>
+          <div class="stat"><div class="label">Persentase</div><div class="value">${pct}%</div></div>
+          <div class="stat"><div class="label">Terjawab</div><div class="value">${state.sessionQuestions.length - emptyCount} / ${state.sessionQuestions.length}</div></div>
+          <div class="stat"><div class="label">${state.category === "TKP" ? "Kosong" : "Benar / Salah"}</div><div class="value">${state.category === "TKP" ? emptyCount : `${correctCount} / ${wrongCount}`}</div></div>
+        `;
       } else {
-        const passed = state.track === "umum" ? (twk >= 65 && tiu >= 80 && tkp >= 166) : state.track === "cumlaude" ? (total >= 311 && tiu >= 85) : (total >= 286 && tiu >= 60);
-        $("passStatus").innerHTML = `<p class="${passed ? "status-pass" : "status-fail"}">${passed ? "Memenuhi Ambang Batas" : "Belum Memenuhi Ambang Batas"}</p>`;
-        $("scoreSummary").innerHTML = `<div class="stat"><div class="label">Total</div><div class="value">${total}</div></div><div class="stat"><div class="label">TWK</div><div class="value">${twk}</div></div><div class="stat"><div class="label">TIU</div><div class="value">${tiu}</div></div><div class="stat"><div class="label">TKP</div><div class="value">${tkp}</div></div>`;
+        const passed = state.track === "umum" ? (twk >= 65 && tiu >= 80 && tkp >= 166)
+          : state.track === "cumlaude" ? (total >= 311 && tiu >= 85) : (total >= 286 && tiu >= 60);
+        $("passStatus").innerHTML = `<p class="${passed ? "status-pass" : "status-fail"}">${passed ? "Memenuhi Ambang Batas" : "Belum Memenuhi Ambang Batas (atau jumlah soal kurang dari paket penuh)"}</p>`;
+        $("scoreSummary").innerHTML = `
+          <div class="stat"><div class="label">Total Skor</div><div class="value">${total}</div></div>
+          <div class="stat"><div class="label">TWK</div><div class="value">${twk}</div></div>
+          <div class="stat"><div class="label">TIU</div><div class="value">${tiu}</div></div>
+          <div class="stat"><div class="label">TKP</div><div class="value">${tkp}</div></div>
+        `;
       }
-      $("reviewContainer").innerHTML = reviewItems.map(({ idx, q, userAns, gained }) => `<div class="explanation-box"><strong>${idx}. [${q.category} — ${q.topic || "Umum"}]</strong><br/>${q.question}<br/><span class="muted">Jawaban: <strong>${userAns || "Kosong"}</strong> · Poin: <strong>${gained}</strong></span><br/><span>${q.explanation || "-"}</span></div>`).join("");
+
+      $("reviewContainer").innerHTML = reviewItems.map(({ idx, q, userAns, gained }) => `
+        <div class="explanation-box">
+          <strong>${idx}. [${q.category} — ${q.topic}]</strong><br/>${q.question}<br/>
+          <span class="muted">Jawaban: <strong>${userAns || "Kosong"}</strong> · Poin: <strong>${gained}</strong>${q.category !== "TKP" ? ` · Kunci: <strong>${q.answer}</strong>` : ""}</span><br/>
+          <span>${q.explanation}</span>
+        </div>
+      `).join("");
+
       renderHistory();
     }
 
     $("startBtn").onclick = startSession;
     $("retryBtn").onclick = startSession;
-    $("backHomeBtn").onclick = () => { stopTimer(); closeFinishGuard(); $("examView").classList.add("hidden"); $("resultView").classList.add("hidden"); $("timerDisplay").classList.add("hidden"); $("backHomeBtn").classList.add("hidden"); $("homeView").classList.remove("hidden"); renderHistory(); };
-    $("prevBtn").onclick = () => { if (state.currentIndex > 0) { state.currentIndex--; renderQuestion(); renderNav(); } };
-    $("nextBtn").onclick = () => { if (state.currentIndex < state.sessionQuestions.length - 1) { state.currentIndex++; renderQuestion(); renderNav(); } };
+    $("backHomeBtn").onclick = () => {
+      stopTimer(); closeFinishGuard();
+      $("examView").classList.add("hidden"); $("resultView").classList.add("hidden");
+      $("timerDisplay").classList.add("hidden"); $("backHomeBtn").classList.add("hidden");
+      $("homeView").classList.remove("hidden"); renderHistory();
+    };
+    $("prevBtn").onclick = () => { if (state.currentIndex > 0) { state.currentIndex -= 1; renderQuestion(); renderNav(); } };
+    $("nextBtn").onclick = () => { if (state.currentIndex < state.sessionQuestions.length - 1) { state.currentIndex += 1; renderQuestion(); renderNav(); } };
     $("checkBtn").onclick = () => { const q = state.sessionQuestions[state.currentIndex]; if (q) { state.checkedPractice[q.id] = true; renderQuestion(); } };
     $("finishBtn").onclick = openFinishGuard;
     $("cancelFinishBtn").onclick = closeFinishGuard;
     $("confirmFinishBtn").onclick = finishSession;
+    $("confirmFinishModal").addEventListener("click", (e) => { if (e.target === $("confirmFinishModal")) closeFinishGuard(); });
     $("reviewToggleBtn").onclick = () => $("reviewContainer").classList.toggle("hidden");
     $("clearHistoryBtn").onclick = () => { localStorage.removeItem(STORAGE_HISTORY_KEY); renderHistory(); };
     $("fontDown").onclick = () => { state.fontSize = Math.max(13, state.fontSize - 1); document.documentElement.style.setProperty("--font-size", `${state.fontSize}px`); };
@@ -726,13 +1015,16 @@
       if ($("examView").classList.contains("hidden")) return;
       if (e.key === "ArrowLeft") $("prevBtn").click();
       if (e.key === "ArrowRight") $("nextBtn").click();
-      const upper = e.key.toUpperCase(), mapNum = { "1": "A", "2": "B", "3": "C", "4": "D", "5": "E" };
-      const chosen = letters.includes(upper) ? upper : mapNum[e.key];
-      if (chosen) { const q = state.sessionQuestions[state.currentIndex]; if (q && q.options && q.options[chosen]) { state.answers[q.id] = chosen; renderQuestion(); renderNav(); } }
+      const mapNum = { "1": "A", "2": "B", "3": "C", "4": "D", "5": "E" };
+      const chosen = letters.includes(e.key.toUpperCase()) ? e.key.toUpperCase() : mapNum[e.key];
+      if (chosen) {
+        const q = state.sessionQuestions[state.currentIndex];
+        if (q && q.options[chosen]) { state.answers[q.id] = chosen; renderQuestion(); renderNav(); }
+      }
     });
 
-    loadCmsBank();
+    renderBankInfo();
     renderHistory();
   </script>
 </body>
-</html>s
+</html>
