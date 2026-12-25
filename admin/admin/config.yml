@@ -26,3 +26,7 @@ collections:
               - { label: "Bacaan (Opsional)", name: "passage", widget: "text", required: false }
               - label: "Kunci (TWK/TIU)", name: "answer", widget: "select", options: ["A", "B", "C", "D", "E"], required: false }
               - { label: "Pembahasan", name: "explanation", widget: "text", required: false }
+          options (A–E), scores
+          visual (tipe: tabel | svg | gambar, deskripsi, header, baris, kode, src)
+
+              
