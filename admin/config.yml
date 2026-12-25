@@ -2,9 +2,10 @@ backend:
   name: github
   repo: annasjlr101-art/Belajar-SKD
   branch: main
+  base_url: https://hidden-thunder-14e8.workers.dev
 
-media_folder: "data/uploads"
-public_folder: "./data/uploads"
+media_folder: "images/uploads"
+public_folder: "/images/uploads"
 
 collections:
   - name: "bank_soal"
@@ -13,53 +14,16 @@ collections:
       - label: "Daftar Soal"
         name: "soal"
         file: "data/soal.json"
-        format: "json"
         fields:
-          - label: "Soal"
-            name: "soal"
+          - label: "Kumpulan Soal"
+            name: "items"
             widget: "list"
             fields:
-              - { label: "ID", name: "id", widget: "string" }
-              - { label: "Kategori", name: "category", widget: "select", options: ["TWK", "TIU", "TKP"] }
-              - { label: "Topik", name: "topic", widget: "string", required: false }
-              - { label: "Teks Bacaan", name: "passage", widget: "text", required: false }
-              - { label: "Pertanyaan", name: "question", widget: "text" }
-              - {
-                  label: "Opsi",
-                  name: "options",
-                  widget: "object",
-                  fields: [
-                    { label: "A", name: "A", widget: "string" },
-                    { label: "B", name: "B", widget: "string" },
-                    { label: "C", name: "C", widget: "string" },
-                    { label: "D", name: "D", widget: "string" },
-                    { label: "E", name: "E", widget: "string" }
-                  ]
-                }
-              - { label: "Kunci (TWK/TIU)", name: "answer", widget: "select", options: ["A", "B", "C", "D", "E"], required: false }
-              - {
-                  label: "Skor TKP",
-                  name: "scores",
-                  widget: "object",
-                  required: false,
-                  fields: [
-                    { label: "A", name: "A", widget: "number", value_type: "int", default: 0 },
-                    { label: "B", name: "B", widget: "number", value_type: "int", default: 0 },
-                    { label: "C", name: "C", widget: "number", value_type: "int", default: 0 },
-                    { label: "D", name: "D", widget: "number", value_type: "int", default: 0 },
-                    { label: "E", name: "E", widget: "number", value_type: "int", default: 0 }
-                  ]
-                }
-              - { label: "Pembahasan", name: "explanation", widget: "text", required: false }
-              - {
-                  label: "Visual",
-                  name: "visual",
-                  widget: "object",
-                  required: false,
-                  fields: [
-                    { label: "Tipe", name: "tipe", widget: "select", options: ["tabel", "svg", "gambar"], required: false },
-                    { label: "Deskripsi", name: "deskripsi", widget: "string", required: false },
-                    { label: "Kode SVG", name: "kode", widget: "text", required: false },
-                    { label: "Src Gambar", name: "src", widget: "string", required: false }
-                  ]
-                }
+              - { label: "Pertanyaan", name: "pertanyaan", widget: "text" }
+              - { label: "Opsi A", name: "a", widget: "string" }
+              - { label: "Opsi B", name: "b", widget: "string" }
+              - { label: "Opsi C", name: "c", widget: "string" }
+              - { label: "Opsi D", name: "d", widget: "string" }
+              - { label: "Opsi E", name: "e", widget: "string" }
+              - { label: "Kunci Jawaban", name: "jawaban", widget: "select", options: ["A", "B", "C", "D", "E"] }
+              - { label: "Pembahasan", name: "pembahasan", widget: "text" }
