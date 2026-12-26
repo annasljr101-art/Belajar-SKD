@@ -2,28 +2,21 @@ backend:
   name: github
   repo: annasjlr101-art/Belajar-SKD
   branch: main
-  base_url: https://hidden-thunder-14e8.workers.dev
+  base_url: https://hidden-thunder-14e8.annasljr101.workers.dev
 
-media_folder: "images/uploads"
-public_folder: "/images/uploads"
+media_folder: "images"
+public_folder: "/images"
 
 collections:
   - name: "bank_soal"
     label: "Bank Soal SKD"
     files:
-      - label: "Daftar Soal"
-        name: "soal"
+      - name: "daftar_soal"
+        label: "Daftar Soal"
         file: "data/soal.json"
         fields:
-          - label: "Kumpulan Soal"
-            name: "items"
+          - label: "Soal"
+            name: "soal"
             widget: "list"
             fields:
-              - { label: "Pertanyaan", name: "pertanyaan", widget: "text" }
-              - { label: "Opsi A", name: "a", widget: "string" }
-              - { label: "Opsi B", name: "b", widget: "string" }
-              - { label: "Opsi C", name: "c", widget: "string" }
-              - { label: "Opsi D", name: "d", widget: "string" }
-              - { label: "Opsi E", name: "e", widget: "string" }
-              - { label: "Kunci Jawaban", name: "jawaban", widget: "select", options: ["A", "B", "C", "D", "E"] }
-              - { label: "Pembahasan", name: "pembahasan", widget: "text" }
+              - { label: "Pertanyaan", name: "pertanyaan", widget: "string" }
