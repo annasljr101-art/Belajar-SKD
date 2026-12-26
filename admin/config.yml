@@ -1,6 +1,6 @@
 backend:
   name: github
-  repo: annasjlr101-art/BelajarSKD
+  repo: annasljr101-art/BelajarSKD
   branch: main
   base_url: https://hidden-thunder-14e8.annasljr101.workers.dev
 
